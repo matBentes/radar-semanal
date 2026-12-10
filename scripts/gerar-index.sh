@@ -100,6 +100,17 @@ for d in "${decks[@]}"; do
         echo "        <li><span>$t</span><span class=\"links\"><a href=\"$d/$slug.html\">Slides</a>$ppdf</span></li>"
       done
       echo '      </ol>'
+        comb=()
+        while IFS= read -r c; do comb+=("$c"); done < <(find "$site/$d" -maxdepth 1 -name 'combinado-*.html' | sort)
+        if [ "${#comb[@]}" -gt 0 ]; then
+          echo '        <h2>Decks combinados</h2><ol>'
+          for c in "${comb[@]}"; do
+            cs="$(basename "$c" .html)"
+            nomes="${cs#combinado-}"
+            echo "        <li><span>$nomes</span><span class=\"links\"><a href=\"$d/$cs.html\">Slides</a></span></li>"
+          done
+          echo '        </ol>'
+        fi
       if [ -f "semanas/$d-lideranca.md" ]; then
         echo "        <p class=\"lider\"><a href=\"https://github.com/matBentes/radar-semanal/blob/main/semanas/$d-lideranca.md\">Texto para a liderança</a></p>"
       fi
