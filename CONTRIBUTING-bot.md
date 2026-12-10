@@ -19,3 +19,5 @@ Regras curtas para o bot que atualiza este repo nas rodadas das 9h e 18h (horár
 13. **Deck completo da semana** (`slides/AAAA-MM-DD.md`) continua existindo junto com os decks por pauta.
 14. **Deck combinado sob demanda:** `bash scripts/juntar-decks.sh AAAA-MM-DD <slug1> <slug2>` junta decks de pauta. Só faça commit do combinado se o Mateus pedir para publicar.
 15. **Sincronia:** a cada rodada, conferir que semana, deck completo, decks por pauta e texto da liderança contam a mesma história (mesmas pautas, mesmas notas).
+
+16. O arquivo semanas/AAAA-MM-DD-lideranca.md termina com uma "Versão enxuta (pra copiar)": bloco de código sem notas nem extras, só título + tempo, uma frase de por que importa e o link do deck individual, mais o link do deck completo. Mantenha em sincronia com o ranking.

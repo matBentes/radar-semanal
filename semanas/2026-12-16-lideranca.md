@@ -38,3 +38,41 @@ Oi! Seguem as pautas do Radar Tech para a apresentação de quarta (16/12). Me d
 
 Deck completo da semana: https://matbentes.github.io/radar-semanal/2026-12-16.html
 Detalhes de todas as pautas: https://github.com/matBentes/radar-semanal/blob/main/semanas/2026-12-16.md
+
+---
+
+## Versão enxuta (pra copiar)
+
+```
+Oi! Seguem as pautas do Radar Tech para a apresentação de quarta (16/12). Me diz quais aprovam, que eu monto o slide só com elas.
+
+1. Agent skills em produção (Uber, Cloudflare e JetBrains), ~5 min
+Como testar se uma skill de agente realmente melhora o resultado antes de distribuir pro time.
+https://matbentes.github.io/radar-semanal/2026-12-16/01-agent-skills.html
+
+2. Estado da IA em produção em 2026 (Vercel), ~10 min
+Números reais de uso e custo por provedor para decidir modelo, fallback e orçamento.
+https://matbentes.github.io/radar-semanal/2026-12-16/02-vercel-estado-ia.html
+
+3. Incidente na CI da HashiCorp e no HCP Terraform, ~5 min
+Risco de supply chain na infra, com ações imediatas (fixar versões, evitar upgrade automático).
+https://matbentes.github.io/radar-semanal/2026-12-16/03-hashicorp-incidente.html
+
+4. Menos harness, mais modelo (Anthropic e Microsoft), ~10 min
+Prompt e regra em excesso nos agentes pode aumentar custo sem ganho; dá pra auditar hoje. Os números ainda não têm replicação independente.
+https://matbentes.github.io/radar-semanal/2026-12-16/04-menos-harness.html
+
+5. Modelo aberto iguala o frontier de junho em ataque cibernético (UK AISI), ~5 min
+Capacidade ofensiva chegando a modelos abertos reforça o básico de segurança.
+https://matbentes.github.io/radar-semanal/2026-12-16/05-modelo-aberto-cyber.html
+
+6. PayPal MCP Gateway, ~5 min
+Como escalar MCP com identidade e autorização centralizadas sem lotar o contexto do modelo.
+https://matbentes.github.io/radar-semanal/2026-12-16/06-paypal-mcp-gateway.html
+
+7. Nano Banana 3: camadas e SVG editável, ~5 min
+Texto trocável por idioma ou campanha em peças visuais sem nova chamada ao modelo.
+https://matbentes.github.io/radar-semanal/2026-12-16/07-nano-banana-3.html
+
+Deck completo: https://matbentes.github.io/radar-semanal/2026-12-16.html
+```
