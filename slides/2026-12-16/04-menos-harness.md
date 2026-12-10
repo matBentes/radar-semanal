@@ -41,8 +41,10 @@ _Fontes: [Anthropic](https://claude.dev/blog/unhobbling-agent-harnesses/) · [Fr
 - Freehand: avaliado pelos próprios autores, **sem replicação independente** ainda
 - [Issue #203](https://github.com/microsoft/FreeHand/issues/203): diferenças de baseline (Claude Code + Opus 5.5: 54,9% no paper vs 64,2% na referência pública, segundo a issue)
 - Modelos mais fracos: harness oficial ganha de **5 a 7 pontos** ([resenha](https://theforloops.com/posts/freehand-agent-harness-review))
+- **Google DeepMind** (Philipp Schmid) chega na mesma tese: Bash como tool única custou ~2x menos por tarefa ([08:43](https://youtu.be/AnUH-wLTizU?t=523)), mas rodou **uma vez** por tarefa, então pode ser ruído ([08:13](https://youtu.be/AnUH-wLTizU?t=493))
 
 **Fontes**
 - [Anthropic: Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
 - [Freehand: The Bitter Lesson Comes to Agent Harnesses](https://microsoft.github.io/FreeHand/)
 - [Post do @ClaudeDevs](https://x.com/ClaudeDevs/status/2130377920824877172) · [Post do @addyosmani](https://x.com/addyosmani/status/2130565205382009002)
+- [AI Engineer: I deleted 90% of my harness, Philipp Schmid](https://youtu.be/AnUH-wLTizU)

@@ -8,10 +8,10 @@ Radar semanal de notícias de tecnologia: **IA, desenvolvimento, software e UI/U
 
 - **Incremental, duas rodadas por dia (9h e 18h, horário de Manaus).** Cada rodada só acrescenta o que é novo no arquivo da semana, sem refazer o que já estava lá.
 - **Fechamento.** Na rodada de terça às 18h o ranking é fechado e o deck fica pronto para revisão. A rodada de quarta às 9h ainda pode encaixar alguma notícia quente antes da apresentação à tarde.
-- **Nota de 0 a 10.** Cada pauta recebe uma nota. Só as pautas com **nota acima de 8** viram slide. O resto fica na seção *Reserva* do arquivo da semana, com um resumo de uma linha.
+- **Nota de 0 a 10.** Cada pauta recebe uma nota. Só as pautas com **nota acima de 8** viram slide. O resto fica na seção *Reserva* do arquivo da semana, com um resumo de uma linha. A nota deriva de três **subnotas** (ver abaixo).
 - **Termômetro de tempo.** Cada pauta é marcada como curta (~2 min), média (~5 min) ou longa (10 min ou mais), e com quantos slides ela rende. Isso serve só para medir o tamanho da apresentação, **não é critério de descarte**. O topo do arquivo mostra o total da semana, tipo "8 pautas, uns 35 min, 14 slides".
 - **Filtro.** Só conteúdo de iniciante é descartado.
-- **Fontes.** Todo link mandado pelo Mateus registra a fonte em [`fontes.md`](fontes.md). Fontes boas ganham reputação, fontes fracas ficam dormentes e novas fontes descobertas por reposts só entram com o ok do Mateus.
+- **Fontes.** Além de X e artigos, canais de YouTube aprovados pelo Mateus entram como fonte (ver "YouTube" abaixo). Todo link mandado pelo Mateus registra a fonte em [`fontes.md`](fontes.md). Fontes boas ganham reputação, fontes fracas ficam dormentes e novas fontes descobertas por reposts só entram com o ok do Mateus.
 - **Slides.** O deck é escrito em Markdown com [Marp](https://marp.app/). A cada push na `main`, um GitHub Action gera HTML e PDF e publica no GitHub Pages.
 
 ## Estrutura
@@ -35,12 +35,38 @@ Radar semanal de notícias de tecnologia: **IA, desenvolvimento, software e UI/U
 │           └── 01-<slug>.md   # apresentação completa (~10 slides), só depois da aprovação
 ├── scripts/
 │   ├── gerar-index.sh         # gera o index do Pages
-│   └── juntar-decks.sh        # junta decks de pauta num deck combinado
+│   ├── juntar-decks.sh        # junta decks de pauta num deck combinado
+│   ├── transcricao.sh         # transcrição de um vídeo do YouTube, com minutagem (cache fora do repo)
+│   ├── vtt2txt.py             # limpa VTT ou JSON de transcrição para [mm:ss] texto
+│   └── frame.sh               # tira 1 frame de um vídeo num segundo exato
 ├── templates/
 │   └── semana.md              # modelo para criar a próxima semana
 └── .github/workflows/
     └── pages.yml              # gera os decks e publica no Pages
 ```
+
+## Subnotas e nota final
+
+Toda pauta (de vídeo, X ou artigo) recebe três subnotas de 0 a 10, mostradas numa linha no arquivo da semana:
+
+| Subnota | O que mede |
+|---|---|
+| **Substância** | hype x substância: 10 = dado, método e fonte primária; 0 = promessa e marketing |
+| **Boas práticas** | alinhamento com boas práticas consolidadas de engenharia de software (testes, revisão, segurança, observabilidade, dono do código) |
+| **Adoção** | adoção realista: 10 = uma empresa comum adota na semana; 0 = nicho ou específico demais |
+
+**Nota final** = `0,6 × base + 0,4 × média das subnotas`, arredondada para o 0,5 mais próximo, onde **base** é a média de relevância, novidade e "dá pra mostrar". Só nota final acima de 8 vira slide. Exemplo da linha: `Subnotas: substância 8 · boas práticas 9 · adoção 8 (média 8,3). Base 9,0 → nota final 8,5.`
+
+## YouTube
+
+Canais aprovados pelo Mateus ficam em [`fontes.md`](fontes.md) com tipo `youtube`. Processo:
+
+1. **Descoberta barata** pelo RSS do canal (`https://www.youtube.com/feeds/videos.xml?channel_id=...`, só os 15 últimos) ou `yt-dlp --flat-playlist` na aba de vídeos para ir mais longe.
+2. **Pré-filtro** por título, descrição (capítulos) e duração. Teto de **3 a 5 transcrições por semana**.
+3. **Transcrição:** `bash scripts/transcricao.sh <video_id>` imprime `[mm:ss] texto` e guarda em cache em `~/.cache/radar-semanal/transcricoes/` (fora do repo). Se o YouTube bloquear a legenda (429 ou bot check), o script **não usa cookies**; para palestras do AI Engineer ele cai para a transcrição oficial publicada em `ai.engineer/talks/<id>` e avisa na saída. Sem essa alternativa, ele só reporta o bloqueio.
+4. **Trecho confuso ou slide:** `bash scripts/frame.sh <video_id> <segundos>` baixa só um trecho curto e salva 1 JPEG em `~/.cache/radar-semanal/frames/`.
+5. **Citação com minutagem:** todo ponto vindo de vídeo leva link `https://youtu.be/<id>?t=SEGUNDOS` (e o `mm:ss` no texto) no arquivo da semana e nos slides.
+6. Só entra o que foi dito no vídeo. Números que aparecem apenas no artigo de apoio são marcados como "do artigo".
 
 ## Nova semana
 

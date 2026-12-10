@@ -11,7 +11,7 @@ title: "Agent skills em produção: Uber, Cloudflare e JetBrains"
 # Agent skills em produção
 ## Uber, Cloudflare e JetBrains mostram como testar e distribuir
 
-Nota **9,0** · média (~5 min) · Radar Tech, semana de 16/12
+Nota **8,5** · média (~5 min) · Radar Tech, semana de 16/12
 
 ---
 

@@ -11,7 +11,7 @@ title: "Vercel: o estado da IA em produção em 2026"
 # Estado da IA em produção 2026
 ## O relatório anual da Vercel com dados do AI Gateway
 
-Nota **9,0** · longa (~10 min) · Radar Tech, semana de 16/12
+Nota **8,5** · longa (~10 min) · Radar Tech, semana de 16/12
 
 ---
 

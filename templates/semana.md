@@ -22,6 +22,7 @@
 <!-- Uma subseção por pauta com nota > 8, na ordem do ranking.
 ### 1. Título da pauta
 - **Nota:**
+- **Subnotas:** substância X · boas práticas Y · adoção Z (média W). Base B → nota final N. Por quê: ...
 - **Tempo:** curta / média / longa
 - **Slides:**
 - **Fontes:** [link](...)

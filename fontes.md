@@ -45,5 +45,29 @@ Fontes monitoradas pelo radar: perfis do X, blogs e newsletters (RSS quando houv
 | @poteto | x | @poteto | dev / IA | 6 | ativa | Perfil pessoal (~417 mil seguidores). Seguido pelo Mateus. Post enviado era meme sem conteúdo técnico, vigiar o sinal. |
 | @WillDobrev | x | @WillDobrev | IA / dev (PT-BR) | 6 | ativa | Perfil em português sobre IA, agentes e carreira (~5 mil seguidores). Seguido pelo Mateus. Post enviado era só uma pergunta. |
 | @guilippert_v4 | x | @guilippert_v4 | dev / IA (PT-BR) | 6 | ativa | Guilherme Lippert, CPTO da V4 Company (~2 mil seguidores). Seguido pelo Mateus. Relatos de observação própria, nem sempre confirmados. |
+| @tsu_node | x | @tsu_node | dev / liderança (PT-BR) | 6 | ativa | tsu.node, Engineering Manager na NP Digital (~4 mil seguidores). Sugerido pelo Mateus. Post enviado era uma pergunta de enquete ("como estão fazendo code review?"), o valor está nas respostas; vigiar o sinal. |
+| AI Engineer | youtube | https://www.youtube.com/@aiDotEngineer (channel_id `UCLKPca3kwwd-B59HNr-_lvA`) | IA / engenharia de agentes | 6 | ativa | Sugerido pelo Mateus. RSS: https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA (testado, 200, 15 itens, ~2 a 3 vídeos por dia durante eventos). O RSS só guarda os 15 últimos, então em semanas cheias usar `yt-dlp --flat-playlist` na aba de vídeos. Palestras de conferência, muitas de vendors: cruzar. Transcrição oficial em ai.engineer/talks/<video_id>. |
 
-Tipos: `rss`, `blog` (sem RSS), `x`. Status: `ativa`, `dormente` (e `candidata`, conforme as regras acima). Reputação inicial 5, e 6 para as contas seguidas pelo Mateus.
+Tipos: `rss`, `blog` (sem RSS), `x`, `youtube`. Status: `ativa`, `dormente` (e `candidata`, conforme as regras acima). Reputação inicial 5, e 6 para as contas seguidas pelo Mateus.
+
+## YouTube: processo
+
+1. **Descoberta barata:** RSS do canal (`https://www.youtube.com/feeds/videos.xml?channel_id=...`). Traz título, descrição (com capítulos) e visualizações, só os 15 últimos vídeos.
+2. **Pré-filtro por título, descrição e duração** antes de gastar transcrição: descartar vídeo de iniciante, anúncio de vendor sem conteúdo técnico e workshop de 1 hora (a menos que a descrição mostre algo muito relevante).
+3. **Teto de 3 a 5 transcrições por semana.** `bash scripts/transcricao.sh <video_id>` salva `[mm:ss] texto` em `~/.cache/radar-semanal/transcricoes/` (fora do repo).
+4. **Trecho confuso:** `bash scripts/frame.sh <video_id> <segundos>` tira 1 frame para ler slide ou código sem assistir.
+5. **Citação com minutagem:** pontos vindos de vídeo levam link `https://youtu.be/<id>?t=SEGUNDOS` (ou `&t=` se a URL já tem `?v=`) no `.md` e nos slides.
+6. Se o YouTube bloquear (429, bot check), **não contornar com cookies**: reportar e deixar o Mateus decidir.
+
+## Sugeridas (aguardando ok)
+
+Canais pesquisados em 09/12/2026, **não ativados**. Frequência medida no RSS de cada canal (15 itens mais recentes). Critérios: nível não iniciante, hype x substância, alinhamento com boas práticas, adoção realista.
+
+| Canal | Link | Por que | Frequência real (RSS) | Risco |
+|---|---|---|---|---|
+| Latent Space | https://www.youtube.com/@LatentSpacePod (RSS `UCxBcwypKK-W3GHd_RZ9FZrQ`) | Podcast de engenharia de IA com gente que constrói (ex.: bastidores do ranking da Artificial Analysis v5, agentes e commerce). Complementa o @swyx já ativo e o AI Engineer. | 15 vídeos entre 18/11 e 08/12, ~5,5 por semana | Muita conversa longa com founders divulgando produto; precisa do pré-filtro por título e duração. |
+| The Pragmatic Engineer | https://www.youtube.com/@PragmaticEngineer (RSS `UCPbwhExawYrn9xxI21TFfyw`) | Engenharia de software na prática, bastidores de big techs e de infraestrutura (ex.: bare metal da Railway, "adotar IA não é como adotar React"). Combina com o @GergelyOrosz e a newsletter. | 15 vídeos entre 17/11 e 09/12, ~4,8 por semana | Parte do conteúdo é entrevista de empresa (visão da própria empresa) e vários itens parecem cortes do podcast (pelos títulos e pelas poucas visualizações); sobrepõe a newsletter que já seguimos. |
+| Modern Software Engineering (Dave Farley) | https://www.youtube.com/@ModernSoftwareEngineeringYT (RSS `UCCfqyGl3nq_V0bo64CjZh8g`) | Engenharia de software com foco em boas práticas, e agora IA (títulos recentes: estimativas, "as safe as your software", fábrica de software com IA, parceiro de código em tempo real). Ótimo para a subnota de boas práticas. | 15 vídeos entre 01/10 e 09/12, ~1,5 por semana | Menos notícia e mais opinião; bastante conteúdo atemporal, então rende menos pauta nova. |
+| Nielsen Norman Group | https://www.youtube.com/@NNgroup (RSS `UC2oCugzU6W8-h95W7eBTUEg`) | UX com base em pesquisa, agora com IA (ex.: "Specs Are The New Source Code", "How to catch deception in AI"). Cobre o lado UI/UX. | 15 vídeos entre 22/10 e 08/12, ~2,2 por semana | O RSS do site já está ativo aqui, então pode repetir conteúdo; não verifiquei a duração dos vídeos, e vários títulos se repetem (ex.: "Specs Are The New Source Code" aparece duas vezes). |
+
+Avaliado e **não sugerido por ora**: Matt Pocock (https://www.youtube.com/@mattpocockuk), bom conteúdo de TypeScript e skills, mas o RSS mostra o último vídeo em 18/11/2026 (nada há ~3 semanas).
