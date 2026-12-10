@@ -36,9 +36,14 @@ Fontes monitoradas pelo radar: perfis do X, blogs e newsletters (RSS quando houv
 | @karpathy | x | @karpathy | IA | 5 | ativa | Andrej Karpathy, ~4,5 mi de seguidores. Posta pouco, mas pesa quando posta. |
 | @swyx | x | @swyx | IA / dev | 5 | ativa | Latent Space e AI Engineer. Opinião sobre mercado de IA. |
 | @GergelyOrosz | x | @GergelyOrosz | dev / carreira | 5 | ativa | Pragmatic Engineer. Bastidores de big techs e startups. |
-| @addyosmani | x | @addyosmani | dev / IA | 5 | ativa | Addy Osmani, hoje no Claude Code. Dicas de agentes e front-end. |
+| @addyosmani | x | @addyosmani | dev / IA | 6 | ativa | Addy Osmani, hoje no Claude Code. Dicas de agentes e front-end. Seguido pelo Mateus. |
 | @rauchg | x | @rauchg | dev / IA | 5 | ativa | CEO da Vercel. Anúncios de produto e tendências de web. |
 | @AnthropicAI | x | @AnthropicAI | IA | 5 | ativa | Conta oficial. Lançamentos e pesquisa. |
 | @GoogleDeepMind | x | @GoogleDeepMind | IA | 5 | ativa | Conta oficial. Lançamentos de modelos. |
+| @ClaudeDevs | x | @ClaudeDevs | dev / IA | 6 | ativa | Conta oficial de devs do Claude (~888 mil seguidores). Seguido pelo Mateus. Fonte primária de posts de boas práticas, mas é vendor: cruzar. |
+| @theo | x | @theo | dev / web | 6 | ativa | Theo (t3.gg), CEO da T3 Chat. Seguido pelo Mateus. Muito opinião e piada, o conteúdo útil costuma estar no post citado. |
+| @poteto | x | @poteto | dev / IA | 6 | ativa | Perfil pessoal (~417 mil seguidores). Seguido pelo Mateus. Post enviado era meme sem conteúdo técnico, vigiar o sinal. |
+| @WillDobrev | x | @WillDobrev | IA / dev (PT-BR) | 6 | ativa | Perfil em português sobre IA, agentes e carreira (~5 mil seguidores). Seguido pelo Mateus. Post enviado era só uma pergunta. |
+| @guilippert_v4 | x | @guilippert_v4 | dev / IA (PT-BR) | 6 | ativa | Guilherme Lippert, CPTO da V4 Company (~2 mil seguidores). Seguido pelo Mateus. Relatos de observação própria, nem sempre confirmados. |
 
-Tipos: `rss`, `blog` (sem RSS), `x`. Status: `ativa`, `dormente` (e `candidata`, conforme as regras acima). Reputação inicial 5 para todas.
+Tipos: `rss`, `blog` (sem RSS), `x`. Status: `ativa`, `dormente` (e `candidata`, conforme as regras acima). Reputação inicial 5, e 6 para as contas seguidas pelo Mateus.
