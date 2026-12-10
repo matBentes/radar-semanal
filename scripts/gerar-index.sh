@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Gera _site/index.html listando os decks em _site/*.html (mais recente primeiro),
-# com links para HTML e PDF.
+# com links para HTML e PDF. Para cada semana, lista também os decks por pauta em
+# _site/AAAA-MM-DD/*.html e o texto da liderança (semanas/AAAA-MM-DD-lideranca.md), se existir.
 set -euo pipefail
 
 site="${1:-_site}"
@@ -10,6 +11,18 @@ decks=()
 while IFS= read -r f; do
   decks+=("$(basename "$f" .html)")
 done < <(find "$site" -maxdepth 1 -name '*.html' ! -name 'index.html' | sort -r)
+
+# Título legível: pega o frontmatter "title:" do .md correspondente (em slides/)
+titulo_de() {
+  local md="$1" t=""
+  if [ -f "$md" ]; then
+    t=$(awk 'NR==1 && /^---/ {fm=1; next} fm && /^---/ {exit} fm && /^title:/ {sub(/^title:[[:space:]]*/, ""); print; exit}' "$md")
+    t="${t%\"}"; t="${t#\"}"
+  fi
+  printf '%s' "$t"
+}
+
+esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
 
 {
 cat <<'HTML'
@@ -38,6 +51,15 @@ cat <<'HTML'
   .links a:hover { text-decoration:underline; }
   footer { margin-top:48px; color:var(--muted); font-size:.85rem; }
   footer a { color:var(--muted); }
+  li.semana { flex-direction:column; align-items:stretch; }
+  .topo { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  .pautas { border-top:1px solid #232b3b; padding-top:12px; margin-top:4px; }
+  .pautas h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 8px; font-weight:600; }
+  .pautas ol { margin:0; padding-left:0; list-style:none; display:grid; gap:6px; }
+  .pautas li { background:none; border:none; padding:0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .pautas .links a { margin-left:10px; font-weight:500; }
+  .pautas .links a:first-child { margin-left:0; }
+  .lider a { color:var(--accent); text-decoration:none; font-weight:600; }
 </style>
 </head>
 <body>
@@ -59,7 +81,32 @@ for d in "${decks[@]}"; do
   if [ "$first" = 1 ]; then tag='<span class="tag">mais recente</span>'; first=0; fi
   pdf=""
   [ -f "$site/$d.pdf" ] && pdf="<a href=\"$d.pdf\">PDF</a>"
-  echo "    <li><span class=\"nome\">$label$tag</span><span class=\"links\"><a href=\"$d.html\">Slides</a>$pdf</span></li>"
+  echo "    <li class=\"semana\">"
+  echo "      <div class=\"topo\"><span class=\"nome\">$label$tag</span><span class=\"links\"><a href=\"$d.html\">Deck completo</a>$pdf</span></div>"
+
+  # Decks por pauta (slides/<semana>/*.md)
+  if [ -d "$site/$d" ]; then
+    pautas=()
+    while IFS= read -r p; do pautas+=("$p"); done < <(find "$site/$d" -maxdepth 1 -name '*.html' ! -name 'combinado-*' | sort)
+    if [ "${#pautas[@]}" -gt 0 ]; then
+      echo '      <div class="pautas"><h2>Decks por pauta</h2><ol>'
+      for p in "${pautas[@]}"; do
+        slug="$(basename "$p" .html)"
+        t="$(titulo_de "slides/$d/$slug.md")"
+        [ -z "$t" ] && t="$slug"
+        t="$(printf '%s' "$t" | esc)"
+        ppdf=""
+        [ -f "$site/$d/$slug.pdf" ] && ppdf="<a href=\"$d/$slug.pdf\">PDF</a>"
+        echo "        <li><span>$t</span><span class=\"links\"><a href=\"$d/$slug.html\">Slides</a>$ppdf</span></li>"
+      done
+      echo '      </ol>'
+      if [ -f "semanas/$d-lideranca.md" ]; then
+        echo "        <p class=\"lider\"><a href=\"https://github.com/matBentes/radar-semanal/blob/main/semanas/$d-lideranca.md\">Texto para a liderança</a></p>"
+      fi
+      echo '      </div>'
+    fi
+  fi
+  echo "    </li>"
 done
 
 if [ "${#decks[@]}" -eq 0 ]; then

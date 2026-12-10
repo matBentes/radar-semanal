@@ -22,10 +22,17 @@ Radar semanal de notícias de tecnologia: **IA, desenvolvimento, software e UI/U
 ├── CONTRIBUTING-bot.md        # regras para o bot que atualiza o repo
 ├── fontes.md                  # fontes monitoradas e reputação
 ├── semanas/
-│   └── 2026-12-16.md          # uma semana por arquivo, nome = data da quarta da apresentação
+│   ├── 2026-12-16.md          # uma semana por arquivo, nome = data da quarta da apresentação
+│   └── 2026-12-16-lideranca.md # texto pronto pra mandar pra liderança aprovar as pautas
 ├── slides/
 │   ├── tema.css               # tema escuro do Marp
-│   └── 2026-12-16.md          # deck da semana (Marp)
+│   ├── 2026-12-16.md          # deck completo da semana (Marp)
+│   └── 2026-12-16/
+│       ├── 01-<slug>.md       # deck curto de uma pauta (nota > 8), um arquivo por pauta
+│       └── combinado-*.md     # deck combinado gerado sob demanda
+├── scripts/
+│   ├── gerar-index.sh         # gera o index do Pages
+│   └── juntar-decks.sh        # junta decks de pauta num deck combinado
 ├── templates/
 │   └── semana.md              # modelo para criar a próxima semana
 └── .github/workflows/
@@ -35,3 +42,22 @@ Radar semanal de notícias de tecnologia: **IA, desenvolvimento, software e UI/U
 ## Nova semana
 
 Copie `templates/semana.md` para `semanas/AAAA-MM-DD.md`, usando a data da quarta da apresentação, e crie `slides/AAAA-MM-DD.md` a partir do deck da semana anterior.
+
+## Decks por pauta e aprovação da liderança
+
+O deck completo da semana mistura todas as pautas com nota acima de 8. Como às vezes a apresentação usa só 1 ou 2 pautas, e antes disso as pautas precisam da aprovação da liderança, cada pauta com **nota acima de 8** também tem um **deck curto próprio** (2 a 4 slides: capa, o que é, por que importa pra empresa / na prática, contraponto se houver, fontes).
+
+- Deck por pauta: `slides/AAAA-MM-DD/NN-<slug>.md`, publicado em `https://matbentes.github.io/radar-semanal/AAAA-MM-DD/NN-<slug>.html` (e o PDF ao lado).
+- O número `NN` segue a ordem do ranking.
+- O `index.html` do Pages lista, em cada semana, o deck completo e os decks por pauta, com um link para o texto da liderança.
+- Texto para a liderança: `semanas/AAAA-MM-DD-lideranca.md`. Uma linha por pauta (título, por que importa pra empresa, tempo estimado e link do deck individual), com 2 ou 3 extras da Reserva. Curto, pra caber numa mensagem de Slack ou WhatsApp.
+
+### Juntar duas pautas num deck combinado
+
+```bash
+bash scripts/juntar-decks.sh 2026-12-16 01-agent-skills 04-menos-harness
+```
+
+Gera `slides/2026-12-16/combinado-01-agent-skills-04-menos-harness.md`: uma capa com a lista das pautas escolhidas e, depois, os slides de cada pauta na ordem passada. Se o `npx` estiver disponível, também gera HTML e PDF em `_site/2026-12-16/`.
+
+Para publicar o combinado no Pages, faça commit e push desse `.md`. Para só usar localmente, apague o `.md` antes do commit. Os combinados aparecem no index numa seção "Decks combinados", separados dos decks por pauta.

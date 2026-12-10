@@ -14,3 +14,8 @@ Regras curtas para o bot que atualiza este repo nas rodadas das 9h e 18h (horár
 8. **Fontes:** registrar em `fontes.md` os autores dos links que o Mateus mandar. Candidatas só viram ativas com o ok do Mateus.
 9. **Push na `main`.** O workflow gera o HTML e o PDF e publica no Pages: https://matbentes.github.io/radar-semanal/
 10. Na rodada de **terça às 18h**, fechar o ranking e deixar o deck pronto para revisão. A rodada de **quarta às 9h** só encaixa notícia quente.
+11. **Deck por pauta:** para cada pauta com **nota acima de 8**, manter um deck curto em `slides/AAAA-MM-DD/NN-<slug>.md` (2 a 4 slides: capa da pauta, o que é, por que importa pra empresa / dá pra mostrar na prática, contraponto se houver, fontes). `NN` é a posição no ranking. Se a nota de uma pauta mudar, reordene os números. Se cair para 8 ou menos, tire o deck dela da pasta.
+12. **Texto para a liderança:** manter `semanas/AAAA-MM-DD-lideranca.md` em sincronia com o ranking: pautas com nota acima de 8 primeiro, depois 2 ou 3 extras da Reserva marcadas como extras. Cada linha tem título, uma frase de por que importa pra empresa, tempo estimado e o link do deck individual (https://matbentes.github.io/radar-semanal/AAAA-MM-DD/NN-<slug>.html). Curto, sem travessão.
+13. **Deck completo da semana** (`slides/AAAA-MM-DD.md`) continua existindo junto com os decks por pauta.
+14. **Deck combinado sob demanda:** `bash scripts/juntar-decks.sh AAAA-MM-DD <slug1> <slug2>` junta decks de pauta. Só faça commit do combinado se o Mateus pedir para publicar.
+15. **Sincronia:** a cada rodada, conferir que semana, deck completo, decks por pauta e texto da liderança contam a mesma história (mesmas pautas, mesmas notas).
