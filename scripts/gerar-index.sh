@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Gera _site/index.html listando os decks em _site/*.html (mais recente primeiro),
 # com links para HTML e PDF. Para cada semana, lista também os decks por pauta em
-# _site/AAAA-MM-DD/*.html e o texto da liderança (semanas/AAAA-MM-DD-lideranca.md), se existir.
+# _site/AAAA-MM-DD/*.html, os decks de apresentação completa em _site/AAAA-MM-DD/apresentacao/*.html e o texto da liderança (semanas/AAAA-MM-DD-lideranca.md), se existir.
 set -euo pipefail
 
 site="${1:-_site}"
@@ -108,6 +108,24 @@ for d in "${decks[@]}"; do
             cs="$(basename "$c" .html)"
             nomes="${cs#combinado-}"
             echo "        <li><span>$nomes</span><span class=\"links\"><a href=\"$d/$cs.html\">Slides</a></span></li>"
+          done
+          echo '        </ol>'
+        fi
+        # Decks de apresentação completa (slides/<semana>/apresentacao/*.md), criados depois da aprovação da liderança
+        apres=()
+        if [ -d "$site/$d/apresentacao" ]; then
+          while IFS= read -r a; do apres+=("$a"); done < <(find "$site/$d/apresentacao" -maxdepth 1 -name '*.html' | sort)
+        fi
+        if [ "${#apres[@]}" -gt 0 ]; then
+          echo '        <h2>Decks de apresentação</h2><ol>'
+          for a in "${apres[@]}"; do
+            aslug="$(basename "$a" .html)"
+            at="$(titulo_de "slides/$d/apresentacao/$aslug.md")"
+            [ -z "$at" ] && at="$aslug"
+            at="$(printf '%s' "$at" | esc)"
+            apdf=""
+            [ -f "$site/$d/apresentacao/$aslug.pdf" ] && apdf="<a href=\"$d/apresentacao/$aslug.pdf\">PDF</a>"
+            echo "        <li><span>$at</span><span class=\"links\"><a href=\"$d/apresentacao/$aslug.html\">Slides</a>$apdf</span></li>"
           done
           echo '        </ol>'
         fi

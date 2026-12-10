@@ -27,11 +27,11 @@ jobs:
       - name: Gerar decks (HTML)
         run: |
           mkdir -p _site
-          npx -y @marp-team/marp-cli@4 --input-dir slides --theme slides/tema.css --html -o _site
+          npx -y @marp-team/marp-cli@4 --input-dir slides --theme-set slides/tema.css slides/tema-apresentacao.css --html -o _site
 
       - name: Gerar decks (PDF)
         run: |
-          npx -y @marp-team/marp-cli@4 --input-dir slides --theme slides/tema.css --pdf --allow-local-files -o _site
+          npx -y @marp-team/marp-cli@4 --input-dir slides --theme-set slides/tema.css slides/tema-apresentacao.css --pdf --allow-local-files -o _site
 
       - name: Gerar índice
         run: bash scripts/gerar-index.sh _site

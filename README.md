@@ -25,11 +25,14 @@ Radar semanal de notícias de tecnologia: **IA, desenvolvimento, software e UI/U
 │   ├── 2026-12-16.md          # uma semana por arquivo, nome = data da quarta da apresentação
 │   └── 2026-12-16-lideranca.md # texto pronto pra mandar pra liderança aprovar as pautas
 ├── slides/
-│   ├── tema.css               # tema escuro do Marp
+│   ├── tema.css               # tema escuro do Marp (deck da semana e decks por pauta)
+│   ├── tema-apresentacao.css  # tema claro dos decks de apresentação completa
 │   ├── 2026-12-16.md          # deck completo da semana (Marp)
 │   └── 2026-12-16/
-│       ├── 01-<slug>.md       # deck curto de uma pauta (nota > 8), um arquivo por pauta
-│       └── combinado-*.md     # deck combinado gerado sob demanda
+│       ├── 01-<slug>.md       # deck curto (resumo, 4 slides) de uma pauta (nota > 8)
+│       ├── combinado-*.md     # deck combinado gerado sob demanda
+│       └── apresentacao/
+│           └── 01-<slug>.md   # apresentação completa (~10 slides), só depois da aprovação
 ├── scripts/
 │   ├── gerar-index.sh         # gera o index do Pages
 │   └── juntar-decks.sh        # junta decks de pauta num deck combinado
@@ -51,6 +54,19 @@ O deck completo da semana mistura todas as pautas com nota acima de 8. Como às 
 - O número `NN` segue a ordem do ranking.
 - O `index.html` do Pages lista, em cada semana, o deck completo e os decks por pauta, com um link para o texto da liderança.
 - Texto para a liderança: `semanas/AAAA-MM-DD-lideranca.md`. Uma linha por pauta (título, por que importa pra empresa, tempo estimado e link do deck individual), com 2 ou 3 extras da Reserva. Curto, pra caber numa mensagem de Slack ou WhatsApp.
+
+### Do resumo à apresentação completa
+
+O deck de 4 slides é só **resumo para a liderança escolher**. O fluxo é:
+
+1. **Resumo (4 slides)** em `slides/AAAA-MM-DD/NN-<slug>.md`, mais o texto da liderança.
+2. **A liderança aprova** uma pauta.
+3. **O Mateus avisa no chat** qual pauta foi aprovada.
+4. **O bot cria a apresentação completa** em `slides/AAAA-MM-DD/apresentacao/NN-<slug>.md`, publicada em `https://matbentes.github.io/radar-semanal/AAAA-MM-DD/apresentacao/NN-<slug>.html` e listada no index em "Decks de apresentação". O resumo não é alterado.
+
+A apresentação completa tem uns 10 a 14 slides (8 a 10 min): capa, contexto, o que é, casos com número, demo ou como testar na prática, como aplicar na empresa, riscos e contrapontos, perguntas e fontes. Toda frase de fala vai como comentário HTML `<!-- -->` (notas do apresentador) em cada slide, todo número tem fonte no rodapé do slide e usa o tema `radar-apresentacao` (`theme: radar-apresentacao` no front matter). Exemplo: [`slides/2026-12-16/apresentacao/01-agent-skills.md`](slides/2026-12-16/apresentacao/01-agent-skills.md).
+
+Pré-visualizar PNGs localmente: `npx -y @marp-team/marp-cli@4 <deck>.md --theme-set slides/tema.css slides/tema-apresentacao.css --html --images png -o /workspace/preview/<pasta>/s.png`.
 
 ### Juntar duas pautas num deck combinado
 
