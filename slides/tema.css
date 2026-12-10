@@ -1,0 +1,85 @@
+/* @theme radar */
+
+@import 'default';
+
+:root {
+  --bg: #0b0f17;
+  --surface: #141a26;
+  --text: #e6e9ef;
+  --muted: #8b95a7;
+  --accent: #6ee7b7;
+  --accent-2: #60a5fa;
+}
+
+section {
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 85% 10%, rgba(96, 165, 250, 0.12), transparent 40%),
+    radial-gradient(circle at 5% 95%, rgba(110, 231, 183, 0.10), transparent 40%);
+  color: var(--text);
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 30px;
+  line-height: 1.45;
+  padding: 64px 80px;
+}
+
+h1 {
+  color: var(--text);
+  font-size: 1.9em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  color: var(--accent);
+  font-size: 1.35em;
+  font-weight: 700;
+}
+
+h3 { color: var(--accent-2); }
+
+a { color: var(--accent-2); text-decoration: none; }
+
+strong { color: var(--accent); }
+
+ul li::marker { color: var(--accent); }
+
+blockquote {
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 12px 24px;
+  margin-left: 0;
+}
+
+table { border-collapse: collapse; }
+th { color: var(--accent); border-bottom: 2px solid var(--surface); }
+td, th { border-color: #232b3b; }
+
+code { background: var(--surface); color: var(--accent); }
+
+section::after {
+  color: var(--muted);
+  font-size: 0.55em;
+}
+
+/* Capa */
+section.capa {
+  justify-content: center;
+}
+
+section.capa h1 {
+  font-size: 2.8em;
+  margin-bottom: 0.1em;
+}
+
+section.capa h1::before {
+  content: '';
+  display: block;
+  width: 96px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  margin-bottom: 32px;
+}
+
+section.capa p { color: var(--muted); font-size: 1.1em; }
