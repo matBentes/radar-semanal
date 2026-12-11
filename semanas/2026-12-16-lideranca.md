@@ -11,7 +11,7 @@ Oi! Seguem as pautas do Radar Tech para a apresentação de quarta (16/12). Me d
    Deck: https://matbentes.github.io/radar-semanal/2026-12-16/02-vercel-estado-ia.html
 
 3. **Incidente na CI da HashiCorp e no HCP Terraform** (nota 9,0, ~5 min)
-   Por que importa: risco de supply chain na infra, com ações práticas imediatas (fixar versões, evitar upgrades automáticos).
+   Por que importa: risco de supply chain na infra, com ações práticas imediatas (fixar versões, evitar upgrades automáticos). Atualização 11/12: o HCP Terraform segue fora do ar e a HashiCorp sem novas atualizações.
    Deck: https://matbentes.github.io/radar-semanal/2026-12-16/03-hashicorp-incidente.html
 
 4. **Menos harness, mais modelo (Anthropic, Microsoft e Google DeepMind)** (nota 8,5, ~10 min)
@@ -21,6 +21,10 @@ Oi! Seguem as pautas do Radar Tech para a apresentação de quarta (16/12). Me d
 8. **Migração com agentes: uma regra no CI (ast-grep) e uma skill descartável** (nota 8,5, ~5 min)
    Por que importa: toda empresa tem migração parada pela metade; uma regra de análise estática no CI mantém o agente honesto e a lista de exceções vira o backlog. Obs.: benchmark do próprio autor (palestra no AI Engineer).
    Deck: https://matbentes.github.io/radar-semanal/2026-12-16/08-migracao-ast-grep.html
+
+9. **orjson: falhas críticas em biblioteca JSON do Python, sem correção do mantenedor** (nota 9,0, ~5 min)
+   Por que importa: muita stack Python (inclusive libs de IA) herda o orjson sem saber; dá pra checar em minutos quem usa e decidir a troca. Obs.: a recomendação vem da Trail of Bits, que criou o fork, mas a OpenAI achou as falhas de forma independente.
+   Deck: https://matbentes.github.io/radar-semanal/2026-12-16/09-orjson-vulnerabilidades.html
 
 **Extras (Reserva, nota 8 ou menos, sem deck próprio)**
 
@@ -47,7 +51,7 @@ Números reais de uso e custo por provedor para decidir modelo, fallback e orça
 https://matbentes.github.io/radar-semanal/2026-12-16/02-vercel-estado-ia.html
 
 3. Incidente na CI da HashiCorp e no HCP Terraform, ~5 min
-Risco de supply chain na infra, com ações imediatas (fixar versões, evitar upgrade automático).
+Risco de supply chain na infra, com ações imediatas (fixar versões, evitar upgrade automático). O HCP Terraform segue fora do ar.
 https://matbentes.github.io/radar-semanal/2026-12-16/03-hashicorp-incidente.html
 
 4. Menos harness, mais modelo (Anthropic, Microsoft e Google DeepMind), ~10 min
@@ -57,6 +61,10 @@ https://matbentes.github.io/radar-semanal/2026-12-16/04-menos-harness.html
 8. Migração com agentes: regra no CI (ast-grep) e skill descartável, ~5 min
 Uma regra de análise estática no CI mantém o agente honesto e a lista de exceções vira o backlog. Benchmark do próprio autor.
 https://matbentes.github.io/radar-semanal/2026-12-16/08-migracao-ast-grep.html
+
+9. orjson: falhas críticas em biblioteca JSON do Python, sem correção do mantenedor, ~5 min
+Muita stack Python (inclusive libs de IA) herda o orjson sem saber; dá pra checar em minutos quem usa e decidir a troca. A recomendação vem de quem criou o fork, mas a OpenAI achou as falhas de forma independente.
+https://matbentes.github.io/radar-semanal/2026-12-16/09-orjson-vulnerabilidades.html
 
 Deck completo: https://matbentes.github.io/radar-semanal/2026-12-16.html
 ```
