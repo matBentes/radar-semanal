@@ -11,7 +11,7 @@ Oi! Seguem as pautas do Radar Tech para a apresentação de quarta (16/12). Me d
    Deck: https://matbentes.github.io/radar-semanal/2026-12-16/02-vercel-estado-ia.html
 
 3. **Incidente na CI da HashiCorp e no HCP Terraform** (nota 9,0, ~5 min)
-   Por que importa: risco de supply chain na infra, com ações práticas imediatas (fixar versões, evitar upgrades automáticos). Atualização 11/12: o HCP Terraform segue fora do ar e a HashiCorp sem novas atualizações.
+   Por que importa: risco de supply chain na infra, com ações práticas imediatas (fixar versões, evitar upgrades automáticos). Atualização 11/12: a HashiCorp confirmou que um pequeno grupo de clientes foi afetado e o HCP Terraform segue fora do ar.
    Deck: https://matbentes.github.io/radar-semanal/2026-12-16/03-hashicorp-incidente.html
 
 4. **Menos harness, mais modelo (Anthropic, Microsoft e Google DeepMind)** (nota 8,5, ~10 min)
@@ -26,11 +26,15 @@ Oi! Seguem as pautas do Radar Tech para a apresentação de quarta (16/12). Me d
    Por que importa: muita stack Python (inclusive libs de IA) herda o orjson sem saber; dá pra checar em minutos quem usa e decidir a troca. Obs.: a recomendação vem da Trail of Bits, que criou o fork, mas a OpenAI achou as falhas de forma independente.
    Deck: https://matbentes.github.io/radar-semanal/2026-12-16/09-orjson-vulnerabilidades.html
 
+10. **Cripto: navegadores e Windows deixam de confiar em certificados com CA P-256** (nota 8,5, ~5 min)
+   Por que importa: em fev/mar de 2027 site com cadeia P-256 passa a ser bloqueado no navegador; dá pra fazer o inventário dos nossos certificados agora e checar ao vivo. Obs.: o ataque que motivou a mudança não tem detalhe público.
+   Deck: https://matbentes.github.io/radar-semanal/2026-12-16/10-cripto-p256.html
+
 **Extras (Reserva, nota 8 ou menos, sem deck próprio)**
 
 - **Modelo aberto já iguala o frontier de junho em ataque cibernético (UK AISI)** (nota 8,0, ~5 min): capacidade ofensiva de ponta chegando a modelos abertos; reforça o básico de segurança (patch, superfície mínima).
 - **PayPal MCP Gateway** (nota 8,0, ~5 min): exemplo de como escalar MCP com identidade e autorização centralizadas, sem lotar o contexto do modelo.
-- **Linear lança Workbench e Review Agent** (nota 8,0, ~5 min): ferramenta de gestão de trabalho entrando na execução e revisão de código com agentes.
+- **GPT-6.3 Astra (OpenAI)** (nota 8,0, ~5 min): novo modelo principal, ~4x mais barato por tarefa que o líder segundo medição independente; pesa na escolha de modelo padrão, mas a taxa de alucinação subiu.
 
 Deck completo da semana: https://matbentes.github.io/radar-semanal/2026-12-16.html
 Detalhes de todas as pautas: https://github.com/matBentes/radar-semanal/blob/main/semanas/2026-12-16.md
@@ -51,7 +55,7 @@ Números reais de uso e custo por provedor para decidir modelo, fallback e orça
 https://matbentes.github.io/radar-semanal/2026-12-16/02-vercel-estado-ia.html
 
 3. Incidente na CI da HashiCorp e no HCP Terraform, ~5 min
-Risco de supply chain na infra, com ações imediatas (fixar versões, evitar upgrade automático). O HCP Terraform segue fora do ar.
+Risco de supply chain na infra, com ações imediatas (fixar versões, evitar upgrade automático). Há clientes afetados confirmados e o HCP Terraform segue fora do ar.
 https://matbentes.github.io/radar-semanal/2026-12-16/03-hashicorp-incidente.html
 
 4. Menos harness, mais modelo (Anthropic, Microsoft e Google DeepMind), ~10 min
@@ -65,6 +69,10 @@ https://matbentes.github.io/radar-semanal/2026-12-16/08-migracao-ast-grep.html
 9. orjson: falhas críticas em biblioteca JSON do Python, sem correção do mantenedor, ~5 min
 Muita stack Python (inclusive libs de IA) herda o orjson sem saber; dá pra checar em minutos quem usa e decidir a troca. A recomendação vem de quem criou o fork, mas a OpenAI achou as falhas de forma independente.
 https://matbentes.github.io/radar-semanal/2026-12-16/09-orjson-vulnerabilidades.html
+
+10. Cripto: navegadores e Windows deixam de confiar em certificados com CA P-256, ~5 min
+Em fev/mar de 2027 site com cadeia P-256 passa a ser bloqueado; dá pra inventariar nossos certificados agora. O ataque que motivou a mudança não tem detalhe público.
+https://matbentes.github.io/radar-semanal/2026-12-16/10-cripto-p256.html
 
 Deck completo: https://matbentes.github.io/radar-semanal/2026-12-16.html
 ```

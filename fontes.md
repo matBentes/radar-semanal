@@ -15,7 +15,7 @@ Fontes monitoradas pelo radar: perfis do X, blogs e newsletters (RSS quando houv
 
 | Nome | Tipo | URL ou handle | Tema | Reputação (0-10) | Status | Notas |
 |---|---|---|---|---|---|---|
-| OpenAI News | rss | https://openai.com/news/rss.xml | IA | 5 | ativa | Anúncios de produto, pesquisa e Codex. Feed grande, filtrar por data. |
+| OpenAI News | rss | https://openai.com/news/rss.xml | IA | 6 | ativa | Anúncios de produto, pesquisa e Codex. Feed grande, filtrar por data. Subiu em 11/12 (18h): GPT-6.3 Astra (8,0, Reserva). |
 | Anthropic News | blog | https://www.anthropic.com/news | IA | 5 | ativa | Sem RSS (404 em /news/rss.xml e /rss.xml). Checar a página direto. |
 | Claude Developers Blog | rss | https://claude.dev/rss.xml | IA / dev | 5 | ativa | Boas práticas de agentes e harness, com números. |
 | Google DeepMind Blog | rss | https://deepmind.google/blog/rss.xml | IA | 5 | ativa | Modelos e pesquisa do Google. |
@@ -29,7 +29,7 @@ Fontes monitoradas pelo radar: perfis do X, blogs e newsletters (RSS quando houv
 | Nielsen Norman Group | rss | https://www.nngroup.com/feed/rss/ | UI/UX | 5 | ativa | Pesquisa de UX. Publica poucos itens por semana. |
 | Figma Blog | rss | https://www.figma.com/blog/feed/atom.xml | UI/UX | 5 | ativa | Produto e processo de design. Feed tem histórico enorme. |
 | InfoQ | rss | https://feed.infoq.com/ | dev / arquitetura | 5 | ativa | Notícias e apresentações de engenharia. Bom para casos de empresas. |
-| Cloudflare Blog | rss | https://blog.cloudflare.com/rss/ | dev / segurança | 5 | ativa | Infra, segurança e IA aplicada. |
+| Cloudflare Blog | rss | https://blog.cloudflare.com/rss/ | dev / segurança | 6 | ativa | Infra, segurança e IA aplicada. Subiu em 11/12 (18h): o guia de P-256/PQ levou a pauta 10 (cripto) para 8,5. |
 | Hugging Face Blog | rss | https://huggingface.co/blog/feed.xml | IA | 5 | ativa | Inclui posts da comunidade, qualidade varia. |
 | web.dev | rss | https://web.dev/feed.xml | front-end | 5 | dormente | Feed ok, mas último post em 02/10/2026. Reativar se voltar a publicar. |
 | @simonw | x | @simonw | IA / dev | 6 | ativa | Simon Willison, ~268 mil seguidores. Handle conferido via API de leitura. Subiu em 11/12: o link post dele levou à pauta 9 (orjson, nota 9,0). |
@@ -41,7 +41,7 @@ Fontes monitoradas pelo radar: perfis do X, blogs e newsletters (RSS quando houv
 | @AnthropicAI | x | @AnthropicAI | IA | 5 | ativa | Conta oficial. Lançamentos e pesquisa. |
 | @GoogleDeepMind | x | @GoogleDeepMind | IA | 5 | ativa | Conta oficial. Lançamentos de modelos. |
 | @ClaudeDevs | x | @ClaudeDevs | dev / IA | 6 | ativa | Conta oficial de devs do Claude (~888 mil seguidores). Seguido pelo Mateus. Fonte primária de posts de boas práticas, mas é vendor: cruzar. |
-| @theo | x | @theo | dev / web | 6 | ativa | Theo (t3.gg), CEO da T3 Chat. Seguido pelo Mateus. Muito opinião e piada, o conteúdo útil costuma estar no post citado. |
+| @theo | x | @theo | dev / web | 5 | ativa | Theo (t3.gg), CEO da T3 Chat. Seguido pelo Mateus. Muito opinião e piada, o conteúdo útil costuma estar no post citado. Caiu de 6 para 5 em 11/12 (18h): 13 posts de hype sobre o GPT-6.3 Astra em poucas horas, sem dado. |
 | @poteto | x | @poteto | dev / IA | 5 | ativa | Perfil pessoal (~417 mil seguidores). Seguido pelo Mateus. Post enviado era meme sem conteúdo técnico e em 11/12 vieram mais memes e uma sátira em QR code ("software factories as code"); caiu de 6 para 5. A palestra dela no AI Engineer segue sendo conteúdo bom (review proof). |
 | @WillDobrev | x | @WillDobrev | IA / dev (PT-BR) | 6 | ativa | Perfil em português sobre IA, agentes e carreira (~5 mil seguidores). Seguido pelo Mateus. Post enviado era só uma pergunta. |
 | @guilippert_v4 | x | @guilippert_v4 | dev / IA (PT-BR) | 5 | ativa | Guilherme Lippert, CPTO da V4 Company (~2 mil seguidores). Seguido pelo Mateus. Relatos de observação própria, nem sempre confirmados; em 11/12 só dicas curtas de UX e papo de boatos de modelo, sem pauta. Caiu de 6 para 5. |
