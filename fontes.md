@@ -22,7 +22,7 @@ Fontes monitoradas pelo radar: perfis do X, blogs e newsletters (RSS quando houv
 | GitHub Blog | rss | https://github.blog/feed/ | dev | 5 | ativa | Copilot, segurança, plataforma. Links saem em blog.github.com. |
 | Vercel Blog e Changelog | rss | https://vercel.com/atom | dev / IA | 5 | ativa | Atom com blog e changelog. Relatórios de uso de IA em produção. |
 | Simon Willison | rss | https://simonwillison.net/atom/everything/ | IA / dev | 5 | ativa | Notas rápidas e práticas sobre LLMs e ferramentas. |
-| Hacker News (front page) | rss | https://news.ycombinator.com/rss | dev / geral | 5 | ativa | Termômetro do que a comunidade está lendo. Muito ruído, filtrar. Em 12/12 trouxe o search smuggling (7,0) e as notas do TRACE Act. |
+| Hacker News (front page) | rss | https://news.ycombinator.com/rss | dev / geral | 5 | ativa | Termômetro do que a comunidade está lendo. Muito ruído, filtrar. Em 12/12 trouxe o search smuggling (7,0), as notas do TRACE Act e, às 18h, a pauta de IA em matemática (6,5). |
 | The Pragmatic Engineer | rss | https://newsletter.pragmaticengineer.com/feed | dev / carreira | 6 | ativa | Gergely Orosz. Engenharia em empresas grandes e startups. Subiu em 11/12 (software factory e The Pulse). Vários posts são pagos: só dá para ler a introdução. |
 | Latent Space | rss | https://www.latent.space/feed | IA | 5 | ativa | AINews diário com resumo do Twitter de IA. Feed pesado. |
 | Smashing Magazine | rss | https://www.smashingmagazine.com/feed/ | UI/UX / front-end | 5 | ativa | Artigos longos de design e front-end. Tem posts promocionais. |
