@@ -161,3 +161,20 @@ section.cor-laranja { --destaque: #ba4e00; --link: #8a3800; --terminal-destaque:
 
 /* Detalhe da capa escura: a linha acima do autor usa o tom claro do destaque do deck */
 section.capa[class*="cor-"] p.autor { border-top-color: var(--terminal-destaque); }
+
+/* Slides de impacto (número grande, citação, frase de fecho): fundo sólido na cor de destaque do deck (16/12, Mateus).
+   Texto principal branco; texto secundário (apoio, tradução, fonte, número da página) no tom 10 do mesmo matiz.
+   Tom 60 do fundo basta: branco >= 4,99:1 e tom 10 >= 4,54:1. */
+section.cor-roxo    { --impacto-suave: #f6f2ff; }
+section.cor-azul    { --impacto-suave: #edf5ff; }
+section.cor-vermelho{ --impacto-suave: #fff1f1; }
+section.cor-verde-agua { --impacto-suave: #d9fbfb; }
+section.cor-verde   { --impacto-suave: #defbe6; }
+section.cor-magenta { --impacto-suave: #fff0f7; }
+section.cor-laranja { --impacto-suave: #fff2e8; }
+section:is(.numero, .citacao, .frase)[class*="cor-"] { background: var(--destaque); color: #ffffff; }
+section:is(.numero, .citacao, .frase)[class*="cor-"] :is(h1, h2, p, strong, blockquote, blockquote p, .n) { color: #ffffff; }
+section:is(.numero, .citacao, .frase)[class*="cor-"] :is(p.apoio, p.trad, p.quem, sup.ref) { color: var(--impacto-suave); }
+section:is(.numero, .citacao, .frase)[class*="cor-"]::after { color: var(--impacto-suave); }
+section:is(.numero, .citacao, .frase)[class*="cor-"] a { color: #ffffff; text-decoration-color: var(--impacto-suave); }
+section:is(.numero, .citacao, .frase)[class*="cor-"] code { background: none; color: #ffffff; }

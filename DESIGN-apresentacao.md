@@ -44,5 +44,24 @@ Critério da escolha: vermelho no incidente de segurança (03); azul, a cor da m
 
 Observação: o detector `impeccable detect` marca texto roxo como possível sinal de IA (`ai-color-palette`). O roxo aqui é chapado, sem gradiente, é o purple 60 do Carbon e entra como uma das cores por assunto pedidas pelo Mateus. A checagem deixa de contar quando um `DESIGN.md` declara essa cor.
 
+## Fundo colorido nos slides de impacto (16/12 12:12, Mateus: "Número grande, citação e fecho com fundo na cor do deck, o resto branco")
+Os slides de número grande (`section.numero`), citação (`section.citacao`) e frase de fecho (`section.frase`) passam a ter fundo sólido na cor de destaque do deck. Capa escura, slides de imagem, terminal/demo e Referências continuam como estavam (capa escura, o resto branco). A regra está no fim de `slides/tema-apresentacao.css` e vale só para slides que também têm uma classe `cor-<nome>`.
+
+Texto nesses slides: o principal (número, citação, frase, frase de apoio do número) fica branco `#ffffff`. O secundário (linha de apoio, tradução, fonte da citação, `[n]` e número da página) usa o tom 10 do mesmo matiz no Carbon. Não precisou escurecer o fundo: o tom 60 do destaque já passa AA com branco, inclusive no laranja e no verde-água. Não há links nesses slides hoje; se entrar algum, fica branco com sublinhado no tom 10.
+
+| Deck | Fundo de impacto (tom 60) | Texto principal | Contraste | Texto secundário e página (tom 10) | Contraste |
+|---|---|---|---|---|---|
+| 01 Agent skills em produção | roxo `#8a3ffc` | branco `#ffffff` | 5,0:1 | `#f6f2ff` | 4,5:1 |
+| 02 Vercel, estado da IA | azul `#0f62fe` | branco `#ffffff` | 5,0:1 | `#edf5ff` | 4,5:1 |
+| 03 Incidente na HashiCorp | vermelho `#da1e28` | branco `#ffffff` | 5,0:1 | `#fff1f1` | 4,5:1 |
+| 04 Menos harness, mais modelo | verde-água `#007d79` | branco `#ffffff` | 5,0:1 | `#d9fbfb` | 4,5:1 |
+| 08 Migração com ast-grep | verde `#198038` | branco `#ffffff` | 5,0:1 | `#defbe6` | 4,6:1 |
+| 09 orjson, vulnerabilidades | magenta `#d02670` | branco `#ffffff` | 5,0:1 | `#fff0f7` | 4,6:1 |
+| 10 P-256 | laranja `#ba4e00` | branco `#ffffff` | 5,0:1 | `#fff2e8` | 4,6:1 |
+
+Valores exatos: branco sobre o fundo vai de 4,99:1 (verde-água) a 5,03:1 (laranja); o tom 10 vai de 4,54:1 (roxo) a 4,58:1 (laranja). O tom 20 do mesmo matiz ficaria em torno de 3,8:1 e não passa AA para texto pequeno, por isso o secundário usa o tom 10.
+
+Deck 10: a tabela com as células vermelhas de alerta (P-256) fica no slide de demo, que continua branco.
+
 ## O que NÃO deve parecer
 Template de IA: texto pequeno em caixa alta acima do título ("O GANCHO"), fileira de 3 ou 4 cards com número, listas de 3 bullets em todo slide, barra colorida lateral, moldura de navegador falsa, emojis, gradiente, fundo creme com destaque terracota ou tomate, mono em legenda pequena, metadados separados por ponto médio, rodapé de fonte em todo slide, títulos-rótulo ("Contexto", "Conclusão", "Checklist de segunda-feira").
