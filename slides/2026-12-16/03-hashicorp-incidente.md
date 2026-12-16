@@ -21,7 +21,8 @@ Nota **9,0** · média (~5 min) · Radar Tech, semana de 16/12
 - **07/12:** boletim HCSEC-2026-64; restrições em novas releases
 - **09/12 (16:13 UTC):** acesso não autorizado no **HCP Terraform**, serviços suspensos
 - Self-hosted (Vault, Terraform, Packer, Boundary, Consul, Nomad) **não afetados**; sem evidência de releases comprometidas
-- **11/12:** HCP Terraform segue suspenso (status: investigando, falha total) e o boletim não teve atualização desde 09/12; clientes reclamam da falta de comunicação
+- **11/12:** "pequeno subconjunto de clientes" afetado; clientes reclamam da falta de comunicação
+- **15/12:** HCP Terraform restaurado (~133 h fora do ar), auto-apply desligado em todos os workspaces e audit log estendido até 28/12
 
 _Fonte: [HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844) · [Status](https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W) · [The Stack](https://www.thestack.technology/hashicorps-silence-on-prolonged-terraform-outage-has-customers-considering-their-options/)_
 

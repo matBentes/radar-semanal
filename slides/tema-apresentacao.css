@@ -1,178 +1,130 @@
 /* @theme radar-apresentacao */
-/* Tema claro e limpo para decks de apresentação (slides/AAAA-MM-DD/apresentacao/*.md). */
+/* Decks de apresentação (slides/AAAA-MM-DD/apresentacao/*.md). Contrato visual em DESIGN-apresentacao.md. */
 
 @import 'default';
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
+/* Escala: 18 / 26 / 40 / 60 / 128 px. Espaço: 8 / 16 / 24 / 40 / 64 px. Uma cor de destaque. */
 :root {
-  --bg: #fbfbf8;
-  --ink: #14181f;
-  --muted: #5d6675;
-  --line: #e3e5ea;
-  --card: #ffffff;
-  --accent: #0d9373;
-  --accent-soft: #e2f5ef;
-  --accent-2: #2563eb;
-  --warn: #b45309;
-  --warn-soft: #fdf1e0;
-  --dark: #0b0f17;
+  --papel: #f7f6f2;
+  --tinta: #1a1a18;
+  --cinza: #6e6d66;
+  --linha: #d9d7cf;
+  --destaque: #b23a14;
 }
 
 section {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 28px;
+  width: 1280px;
+  height: 720px;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 26px;
   line-height: 1.4;
-  padding: 44px 72px 64px 72px;
-}
-section:not(.capa) { place-content: start stretch !important; }
-
-section::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 14px;
-  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  padding: 56px 80px 56px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  letter-spacing: 0;
 }
 
-h1 { font-size: 1.9em; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 0.3em; color: var(--ink); }
-h2 { font-size: 1.45em; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 0.45em; color: var(--ink); }
-h2 + p.kicker, p.kicker { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.6em; margin: 0 0 0.3em; }
-h3 { font-size: 0.8em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 0.4em; }
-strong { color: var(--accent); }
-a { color: var(--accent-2); text-decoration: none; }
-ul { padding-left: 1.1em; margin: 0.2em 0; }
-li { margin: 0.3em 0; }
-li::marker { color: var(--accent); }
-code { background: #eef0f4; color: #1f2430; border-radius: 6px; padding: 0.05em 0.35em; font-size: 0.85em; }
-pre { background: #0f1420; color: #e6e9ef; border-radius: 12px; padding: 18px 22px; font-size: 0.5em; line-height: 1.45; }
-pre code { background: none; color: inherit; padding: 0; font-size: 1em; }
-section::after { color: var(--muted); font-size: 0.5em; }
-footer { color: var(--muted); font-size: 0.45em; left: 72px; }
+/* Número da página, discreto */
+section::after { font-size: 16px; color: var(--cinza); right: 40px; bottom: 28px; font-family: 'IBM Plex Mono', monospace; }
+footer { display: none; }
 
-/* Fonte no rodapé do slide */
-p.fonte { position: absolute; left: 72px; right: 72px; bottom: 56px; margin: 0; font-size: 0.45em; color: var(--muted); }
-p.fonte a { color: var(--muted); text-decoration: underline; }
+h1, h2 { font-weight: 600; letter-spacing: -0.01em; color: var(--tinta); margin: 0; }
+h1 { font-size: 60px; line-height: 1.08; }
+h2 { font-size: 40px; line-height: 1.15; margin-bottom: 24px; max-width: 1060px; }
+p { margin: 0 0 16px; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--linha); text-underline-offset: 3px; }
+strong { font-weight: 600; color: var(--tinta); }
+em { font-style: italic; }
+code { font-family: 'IBM Plex Mono', Menlo, Consolas, monospace; font-size: 0.86em; background: #ebe9e2; padding: 0 0.25em; border-radius: 3px; color: var(--tinta); }
+sup.ref { font-size: 0.6em; color: var(--cinza); font-family: 'IBM Plex Mono', monospace; }
+
+/* Apoio: no máximo uma frase */
+p.apoio { font-size: 26px; color: var(--cinza); max-width: 980px; margin-top: 8px; }
+
+/* Imagem principal do slide */
+figure { margin: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-bottom: 24px; }
+figure img { display: block; max-width: 100%; max-height: 500px; width: auto; height: auto; border: 1px solid var(--linha); background: #fff; }
+figure.borda-0 img { border: 0; }
+figure.centro { align-items: center; }
+figcaption { font-size: 16px; color: var(--cinza); margin-top: 10px; font-family: 'IBM Plex Mono', monospace; }
+.lado { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; flex: 1; min-height: 0; }
 
 /* Capa */
-section.capa { background: var(--dark); color: #e6e9ef; place-content: center start; padding-left: 96px; }
-section.capa::before { width: 22px; }
-section.capa h1 { color: #fff; font-size: 2.5em; line-height: 1.05; }
-section.capa p { color: #9aa4b6; font-size: 0.85em; margin: 0.2em 0; }
-section.capa p.tag { color: var(--accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.6em; margin-bottom: 1.2em; }
+section.capa { justify-content: flex-end; padding-bottom: 72px; }
+section.capa h1 { font-size: 64px; max-width: 1040px; }
+section.capa p { font-size: 26px; color: var(--cinza); max-width: 900px; margin-top: 24px; }
+section.capa p.autor { font-size: 18px; font-family: 'IBM Plex Mono', monospace; color: var(--cinza); margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--linha); max-width: none; }
 section.capa::after { content: none; }
 
-/* Cartões e números grandes */
-.grid { display: grid; gap: 22px; margin-top: 18px; }
-.grid.c2 { grid-template-columns: 1fr 1fr; }
-.grid.c3 { grid-template-columns: 1fr 1fr 1fr; }
-.grid.c4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; font-size: 0.7em; line-height: 1.35; }
-.card.soft { background: var(--accent-soft); border-color: #bfe7db; }
-.card.warn { background: var(--warn-soft); border-color: #f1d4a6; }
-.card h4 { margin: 0 0 6px; font-size: 0.85em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
-.big { display: block; font-size: 2.9em; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); line-height: 1.05; }
-.big.warn { color: var(--warn); }
-.big.m { font-size: 2.1em; }
-.lbl { display: block; font-size: 0.88em; color: var(--muted); margin-top: 6px; line-height: 1.3; }
-.small { font-size: 0.68em; color: var(--muted); }
+/* Número grande */
+section.numero { justify-content: center; }
+section.numero .n { font-size: 128px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--destaque); font-variant-numeric: tabular-nums; }
+section.numero p { font-size: 32px; max-width: 960px; margin-top: 24px; line-height: 1.3; }
+section.numero p.apoio { font-size: 22px; margin-top: 8px; }
 
-/* Diagrama: pasta da skill */
-.tree { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.62em; line-height: 1.6; background: #0f1420; color: #e6e9ef; border-radius: 14px; padding: 18px 24px; }
-.tree .c { color: #7f8aa0; }
-.tree .k { color: #6ee7b7; }
+/* Citação */
+section.citacao { justify-content: center; }
+section.citacao blockquote { margin: 0; padding: 0; font-size: 40px; line-height: 1.3; font-weight: 400; max-width: 1060px; }
+section.citacao blockquote p { margin: 0; }
+section.citacao p.quem { font-size: 18px; font-family: 'IBM Plex Mono', monospace; color: var(--cinza); margin-top: 32px; }
+section.citacao p.trad { font-size: 24px; color: var(--cinza); margin-top: 16px; max-width: 1000px; }
 
-/* Diagrama: etapas em linha */
-.flow { display: flex; align-items: stretch; gap: 10px; margin-top: 18px; }
-.flow .step { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 0.62em; line-height: 1.3; position: relative; }
-.flow .step b { display: block; color: var(--accent); font-size: 1.3em; margin-bottom: 4px; }
-.flow .step.hl { background: var(--accent-soft); border-color: #bfe7db; }
-.flow .arrow { align-self: center; color: var(--muted); font-size: 1.2em; }
+/* Frase de fecho */
+section.frase { justify-content: center; }
+section.frase h2 { font-size: 52px; line-height: 1.2; max-width: 1040px; margin: 0; }
 
-/* Níveis de carregamento */
-.levels { display: grid; gap: 12px; }
-.level { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 12px 18px; font-size: 0.64em; line-height: 1.3; }
-.level b { color: var(--accent); }
-.level.l2 { border-left-color: var(--accent-2); }
-.level.l2 b { color: var(--accent-2); }
-.level.l3 { border-left-color: #7c3aed; }
-.level.l3 b { color: #7c3aed; }
+/* Código e terminal reais */
+pre { margin: 0; background: #1c1c1a; color: #ecebe5; border-radius: 4px; padding: 24px 28px; font-family: 'IBM Plex Mono', Menlo, Consolas, monospace; font-size: 20px; line-height: 1.45; overflow: hidden; }
+pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+pre .hljs-comment, pre .hljs-meta { color: #9a998f; }
+pre [class^="hljs-"]:not(.hljs-comment):not(.hljs-meta) { color: inherit; }
+pre.pequeno { font-size: 17px; padding: 18px 22px; }
 
-/* Barra de comparação */
-.bar { height: 14px; border-radius: 7px; background: var(--line); overflow: hidden; margin-top: 8px; }
-.bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+/* Tabela simples */
+table { border-collapse: collapse; font-size: 26px; margin-top: 8px; }
+th { text-align: left; font-weight: 500; color: var(--cinza); font-size: 18px; font-family: 'IBM Plex Mono', monospace; text-transform: none; padding: 0 32px 10px 0; border-bottom: 1px solid var(--tinta); background: none; }
+td { padding: 12px 32px 12px 0; border-bottom: 1px solid var(--linha); background: none; vertical-align: top; }
+table tr { background: none !important; }
+td.alerta { color: var(--destaque); font-weight: 600; }
 
+/* Referências */
+section.referencias h2 { font-size: 32px; }
+section.referencias ol { margin: 0; padding-left: 36px; font-size: 18px; line-height: 1.45; columns: 1; }
+section.referencias ol li { margin: 0 0 6px; padding-left: 6px; }
+section.referencias ol li::marker { font-family: 'IBM Plex Mono', monospace; color: var(--cinza); }
+section.referencias p.nota { font-size: 16px; color: var(--cinza); margin-top: 16px; }
 
-/* ===== Estilo clean v2 (16/12): citação, número grande, print do artigo, fecho ===== */
+pre .t-dim { color: #9a998f; }
+pre .t-hl, pre .t-bad { color: #f2a27a; }
+pre .t-ok { color: #b8d4a3; }
+.lado pre { font-size: 17px; padding: 18px 22px; }
+p.legenda { font-size: 16px; color: var(--cinza); margin-top: 12px; font-family: 'IBM Plex Mono', monospace; }
 
-/* Citação literal da fonte */
-.quote { font-size: 1.22em; line-height: 1.32; font-weight: 650; letter-spacing: -0.012em; color: var(--ink); border-left: 6px solid var(--accent); padding: 4px 0 4px 30px; margin: 26px 0 0; max-width: 1040px; }
-.quote.m { font-size: 0.95em; }
-.quote.warn { border-left-color: var(--warn); }
-.trad { font-size: 0.76em; line-height: 1.4; color: var(--muted); margin: 16px 0 0 36px; max-width: 980px; }
-.trad::before { content: 'Tradução: '; font-weight: 700; color: var(--ink); }
+/* Imagem alta: título à esquerda, imagem ocupando a altura */
+section.vert { display: grid; grid-template-columns: 380px 1fr; column-gap: 56px; align-items: center; }
+section.vert h2 { font-size: 40px; margin: 0; }
+section.vert figure { height: 608px; justify-content: center; align-items: flex-start; }
+section.vert figure img { max-height: 580px; }
 
-/* Slide de número grande */
-section.numero { place-content: center start !important; }
-section.numero .huge { display: block; font-size: 4.6em; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: var(--accent); }
-section.numero .huge.warn { color: var(--warn); }
-section.numero .desc { display: block; font-size: 1.05em; line-height: 1.3; max-width: 960px; margin-top: 18px; font-weight: 600; }
-section.numero .sub { display: block; font-size: 0.7em; color: var(--muted); max-width: 960px; margin-top: 14px; }
+section.citacao blockquote { border: 0; color: var(--tinta); }
+section.citacao blockquote p { font-size: 44px; line-height: 1.28; color: var(--tinta); }
+section.citacao blockquote::before, section.citacao blockquote::after { content: none; }
+section.citacao p.trad { margin-top: 28px; }
 
-/* Print do artigo, com moldura de navegador */
-.print { background: #fff; border: 1px solid #d9dce3; border-radius: 14px; box-shadow: 0 22px 44px -22px rgba(20, 24, 31, 0.4); overflow: hidden; margin: 10px auto 0; }
-.print .barra { display: flex; align-items: center; height: 30px; padding: 0 14px; background: #f1f2f5; border-bottom: 1px solid #e3e5ea; font-family: 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 13px; color: #6b7280; }
-.print .barra::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; box-shadow: 16px 0 0 #febc2e, 32px 0 0 #28c840; margin-right: 50px; }
-.print img { display: block; width: 100%; height: auto; }
-.print.crop { position: relative; }
-.print img.topo { object-fit: cover; object-position: top; }
+.lado.codigo { flex: 0 0 auto; gap: 24px; }
+.lado.l23 { grid-template-columns: 2fr 3fr; }
+.lado.codigo pre { font-size: 16px; }
 
-/* Duas colunas: texto e print */
-.duo { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 44px; align-items: center; margin-top: 8px; }
-.duo.half { grid-template-columns: 1fr 1fr; }
-.duo .print { margin: 0; }
-.duo .pts li { font-size: 0.86em; }
-.pts { list-style: none; padding: 0; margin: 0; }
-.pts li { margin: 0 0 22px; padding-left: 28px; position: relative; font-size: 0.95em; line-height: 1.3; }
-.pts li::before { content: ''; position: absolute; left: 0; top: 0.42em; width: 11px; height: 11px; border-radius: 3px; background: var(--accent); }
-.pts.warn li::before { background: var(--warn); }
-.pts li b { color: var(--ink); }
+section.demo { justify-content: center; }
+section.demo pre { font-size: 22px; }
+section.demo .lado.codigo pre { font-size: 19px; }
+section.demo .lado.l23 pre { font-size: 16px; }
+section.demo pre.pequeno { font-size: 17px; }
 
-/* Números em linha (2 a 4) */
-.nums { display: grid; gap: 28px; margin-top: 30px; }
-.nums.c2 { grid-template-columns: 1fr 1fr; }
-.nums.c3 { grid-template-columns: 1fr 1fr 1fr; }
-.nums.c4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
-.nums .n { border-top: 4px solid var(--accent); padding-top: 14px; }
-.nums .n.warn { border-top-color: var(--warn); }
-.nums .n b { display: block; font-size: 2.1em; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--accent); }
-.nums .n.warn b { color: var(--warn); }
-.nums .n span { display: block; font-size: 0.68em; line-height: 1.35; color: var(--muted); margin-top: 8px; }
-
-/* Checklist de segunda-feira */
-.check { list-style: none; padding: 0; margin: 14px 0 0; counter-reset: c; }
-.check li { counter-increment: c; display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 14px; margin: 0 0 20px; font-size: 0.95em; line-height: 1.3; }
-.check li::before { content: counter(c); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 0.9em; }
-.check li small { display: block; color: var(--muted); font-size: 0.78em; margin-top: 2px; }
-
-/* Linha do tempo */
-.tl { display: grid; gap: 0; margin-top: 22px; }
-.tl .ev { display: grid; grid-template-columns: 130px 1fr; gap: 22px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.92em; line-height: 1.3; }
-.tl .ev:last-child { border-bottom: none; }
-.tl .ev b { color: var(--accent); font-weight: 800; }
-.tl .ev.warn b { color: var(--warn); }
-
-/* Fecho: uma frase */
-section.fecho { background: var(--dark); color: #e6e9ef; place-content: center start !important; padding-left: 96px; }
-section.fecho::before { width: 22px; }
-section.fecho p.kicker { color: var(--accent); }
-section.fecho h2 { color: #fff; font-size: 1.9em; line-height: 1.15; max-width: 1000px; }
-section.fecho footer, section.fecho::after { color: #7f8aa0; }
-
-/* Lista de fontes */
-.fontes { font-size: 0.66em; line-height: 1.45; columns: 1; }
-.fontes li { margin: 0 0 6px; }
-
-/* Código maior em slide de demo: use <!-- _class: demo --> */
-section.demo pre { font-size: 0.64em; line-height: 1.5; padding: 22px 28px; }
+section table th, section table td { border-width: 0 0 1px 0; border-style: solid; border-color: var(--linha); }
+section table th { border-color: var(--tinta); }
+section table { margin-top: 16px; }

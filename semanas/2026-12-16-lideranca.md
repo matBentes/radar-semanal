@@ -11,7 +11,7 @@ Oi! Seguem as pautas do Radar Tech para a apresentação de quarta (16/12). Me d
    Deck: https://matbentes.github.io/radar-semanal/2026-12-16/02-vercel-estado-ia.html
 
 3. **Incidente na CI da HashiCorp e no HCP Terraform** (nota 9,0, ~5 min)
-   Por que importa: risco de supply chain na infra, com ações práticas imediatas (fixar versões, evitar upgrades automáticos). Atualização 11/12: a HashiCorp confirmou que um pequeno grupo de clientes foi afetado e o HCP Terraform segue fora do ar.
+   Por que importa: risco de supply chain na infra, com ações práticas imediatas (fixar versões, evitar upgrades automáticos). Atualização 16/12: a HashiCorp confirmou que um pequeno grupo de clientes foi afetado. O HCP Terraform ficou cerca de 133 h fora do ar e foi restaurado em 15/12, com o auto-apply desligado em todos os workspaces (cada time religa quando quiser) e o audit log estendido até 28/12 nos planos Standard e Premium.
    Deck: https://matbentes.github.io/radar-semanal/2026-12-16/03-hashicorp-incidente.html
 
 4. **Menos harness, mais modelo (Anthropic, Microsoft e Google DeepMind)** (nota 8,5, ~10 min)
@@ -55,7 +55,7 @@ Números reais de uso e custo por provedor para decidir modelo, fallback e orça
 https://matbentes.github.io/radar-semanal/2026-12-16/02-vercel-estado-ia.html
 
 3. Incidente na CI da HashiCorp e no HCP Terraform, ~5 min
-Risco de supply chain na infra, com ações imediatas (fixar versões, evitar upgrade automático). Há clientes afetados confirmados e o HCP Terraform segue fora do ar.
+Risco de supply chain na infra, com ações imediatas (fixar versões, evitar upgrade automático). Há clientes afetados confirmados. O HCP Terraform voltou em 15/12, depois de cerca de 133 h fora do ar, com o auto-apply desligado (cada time religa).
 https://matbentes.github.io/radar-semanal/2026-12-16/03-hashicorp-incidente.html
 
 4. Menos harness, mais modelo (Anthropic, Microsoft e Google DeepMind), ~10 min
