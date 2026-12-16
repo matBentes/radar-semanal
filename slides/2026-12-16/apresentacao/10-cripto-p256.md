@@ -5,8 +5,7 @@ paginate: true
 lang: pt-BR
 title: "P-256 perde a confiança"
 ---
-
-<!-- _class: capa -->
+<!-- _class: capa cor-laranja -->
 
 # P-256 perde a confiança. O prazo é fevereiro.
 
@@ -17,8 +16,7 @@ title: "P-256 perde a confiança"
 <!-- FALA (20s): Essa pauta parece notícia de criptógrafo, mas no fim é uma tarefa bem prática com prazo. Em fevereiro e março os navegadores e o Windows deixam de confiar em certificados cuja cadeia tenha uma autoridade com chave P-256. Quero mostrar de onde veio isso, as datas, como checar um site em um comando e o que fazer. -->
 
 ---
-
-<!-- _class: numero -->
+<!-- _class: numero cor-laranja -->
 
 <div class="n">23/02/2027</div>
 
@@ -29,8 +27,7 @@ title: "P-256 perde a confiança"
 <!-- FALA (50s): As duas datas. 23 de fevereiro: o Windows deixa de confiar em CAs P-256. 15 de março: Chrome, Apple e Edge passam a rejeitar qualquer cadeia que tenha uma chave de CA P-256. Isso não é recomendação, é decisão dos programas de raiz. Quem não trocar, quebra. O contexto em três datas. Dia 2 a NSA mandou acelerar a migração pra criptografia pós-quântica, citando descobertas de empresas de IA. Dia 3 o Chrome anunciou que vai rejeitar CAs com chave P-256. E dia 5 OpenAI e Anthropic confirmaram, numa nota conjunta, que modelos ainda não lançados acharam fraquezas na matemática de parte da cripto que protege a internet. Não disseram qual algoritmo, nem publicaram método. Mas o mercado leu como P-256. -->
 
 ---
-
-<!-- _class: numero -->
+<!-- _class: numero cor-laranja -->
 
 <div class="n">1 em 4</div>
 
@@ -42,6 +39,7 @@ title: "P-256 perde a confiança"
 
 ---
 
+<!-- _class: cor-laranja -->
 ## A Cloudflare reemite os dela. O certificado manual é com a gente
 
 <figure><img src="img/10-cripto-p256/urgente.png" alt="Trecho do post da Cloudflare"><figcaption>Cloudflare [1]</figcaption></figure>
@@ -50,6 +48,7 @@ title: "P-256 perde a confiança"
 
 ---
 
+<!-- _class: cor-laranja -->
 ## Três datas pra pôr no calendário
 
 <figure><img src="img/10-cripto-p256/datas.png" alt="Datas importantes no post da Cloudflare"><figcaption>Cloudflare [1]</figcaption></figure>
@@ -57,8 +56,7 @@ title: "P-256 perde a confiança"
 <!-- FALA (20s): No fim do post tem as três datas. 15 de janeiro: tudo que a Cloudflare gerencia já em P-384. 23 de fevereiro: Windows. 15 de março: Chrome, Apple e Edge. Repara no texto do meio: se você gerencia o próprio certificado e ele depende de CA P-256, tem que reemitir até essa data. -->
 
 ---
-
-<!-- _class: citacao -->
+<!-- _class: citacao cor-laranja -->
 
 <blockquote><p>“Sites that miss the upgrade deadline will be blocked by the browsers.”</p></blockquote>
 
@@ -70,6 +68,7 @@ title: "P-256 perde a confiança"
 
 ---
 
+<!-- _class: cor-laranja -->
 ## P-384 é ponte, não destino
 
 <figure><img src="img/10-cripto-p256/p384.png" alt="Trecho do post da Cloudflare sobre P-384"><figcaption>Cloudflare [1]</figcaption></figure>
@@ -77,8 +76,7 @@ title: "P-256 perde a confiança"
 <!-- FALA (20s): Outra coisa importante: trocar pra P-384 não é a solução final. A própria Cloudflare diz: P-384 não é pós-quântico, só tem chave maior e dá mais margem até as CAs pós-quânticas serem aceitas. Hoje nenhum navegador aceita certificado pós-quântico público. Então provavelmente vai ter outra troca em 2027. -->
 
 ---
-
-<!-- _class: demo -->
+<!-- _class: demo cor-laranja -->
 
 ## Rodei: qual curva tem a CA de cada site
 
@@ -98,8 +96,7 @@ title: "P-256 perde a confiança"
 <!-- FALA (40s): Rodei isso agora de madrugada. Um comando openssl puxa a cadeia de certificados do site, e o openssl x509 mostra a curva de cada um. Resultado de hoje: o GitHub tá com uma intermediária da Sectigo com chave P-256. O próprio site da Cloudflare ainda tá numa intermediária P-256 do Google, o que bate com o prazo deles de 15 de janeiro. O Let's Encrypt já tá numa cadeia P-384, e o Google numa intermediária RSA. Ninguém aqui tá errado hoje, eles têm até fevereiro; o ponto é que dá pra checar em segundos. A gente pode rodar isso nos nossos domínios. -->
 
 ---
-
-<!-- _class: demo -->
+<!-- _class: demo cor-laranja -->
 
 ## O transporte pós-quântico já dá pra checar também
 
@@ -115,8 +112,7 @@ Verification: OK
 <!-- FALA (30s): Bônus: a outra metade da história é a criptografia do transporte. Esse comando é do próprio post da Cloudflare. Se aparecer "Negotiated TLS1.3 group: X25519MLKEM768", a conexão tá usando troca de chave pós-quântica. Funcionou no site da Cloudflare. Isso só existe em TLS 1.3, então vale garantir que nenhum serviço nosso tá com TLS 1.3 desligado. No Chrome dá pra ver o mesmo em Inspecionar, aba Security. -->
 
 ---
-
-<!-- _class: citacao -->
+<!-- _class: citacao cor-laranja -->
 
 <blockquote><p>“Nobody has published a method that reaches a curve in deployed use or recovered such a key in a public test.”</p></blockquote>
 
@@ -127,16 +123,14 @@ Verification: OK
 <!-- FALA (35s): Agora o lado crítico. O ataque em si continua sem método público: ninguém confirmou qual algoritmo, ninguém recuperou uma chave em teste público. O Nadim Kobeissi, criptógrafo aplicado, diz que tudo indica curvas de 128 bits de segurança enfraquecidas, não quebradas, e chama de irresponsável dizer que estão quebradas hoje. E o guia é de uma empresa que vende a solução. Só que nada disso muda a tarefa: as datas vêm dos programas de raiz do Chrome e do Windows, e elas valem com ou sem ataque prático. -->
 
 ---
-
-<!-- _class: frase -->
+<!-- _class: frase cor-laranja -->
 
 ## O ataque ainda é rumor, o prazo não. O check leva 5 minutos.
 
 <!-- FALA (40s): O que dá pra fazer já. Um: listar os certificados que alguém sobe na mão, load balancer, CDN com certificado próprio, ingress, e de parceiros que a gente integra. Dois: rodar o openssl em cada domínio. Três: se tiver CA P-256, reemitir numa cadeia P-384 ou passar pra certificado gerenciado, antes de 23 de fevereiro, que é o prazo do Windows. Quatro: conferir TLS 1.3 ligado. Dá pra fazer o inventário numa tarde. Resumindo: o ataque ainda é rumor, mas o prazo é real. O check leva cinco minutos, então vale fazer o inventário agora e não em fevereiro. -->
 
 ---
-
-<!-- _class: referencias -->
+<!-- _class: referencias cor-laranja -->
 
 ## Referências
 

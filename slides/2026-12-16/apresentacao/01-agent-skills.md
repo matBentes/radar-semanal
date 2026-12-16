@@ -5,8 +5,7 @@ paginate: true
 lang: pt-BR
 title: "Agent skills em produção"
 ---
-
-<!-- _class: capa -->
+<!-- _class: capa cor-roxo -->
 
 # Agent skills em produção
 
@@ -17,8 +16,7 @@ title: "Agent skills em produção"
 <!-- FALA (20s): Essa pauta é sobre agent skills, aqueles pacotes de instrução que a gente dá pro agente fazer uma tarefa bem feita. Três empresas publicaram quase na mesma semana como usam isso de verdade. O recado principal: skill é código, então tem que ser testada antes de ir pro time todo. -->
 
 ---
-
-<!-- _class: numero -->
+<!-- _class: numero cor-roxo -->
 
 <div class="n">5.000+</div>
 
@@ -30,6 +28,7 @@ title: "Agent skills em produção"
 
 ---
 
+<!-- _class: cor-roxo -->
 ## A Uber trata skill como produto: cria, roda, mede e melhora
 
 <figure><img src="img/01-agent-skills/uber-mapa.png" alt="Mapa de agent skills da Uber"><figcaption>Uber Engineering [1]</figcaption></figure>
@@ -38,6 +37,7 @@ title: "Agent skills em produção"
 
 ---
 
+<!-- _class: cor-roxo -->
 ## Na maioria das skills, a resposta com skill ganha às cegas
 
 <figure><img src="img/01-agent-skills/uber-ablation.png" alt="Gráfico de comparações cegas por skill da Uber"><figcaption>Uber Engineering [1]</figcaption></figure>
@@ -46,6 +46,7 @@ title: "Agent skills em produção"
 
 ---
 
+<!-- _class: cor-roxo -->
 ## Na skill de data warehouse: 87% das vitórias
 
 <figure><img src="img/01-agent-skills/uber-87.png" alt="Trecho do post da Uber sobre a skill de data warehouse"><figcaption>Uber Engineering [1]</figcaption></figure>
@@ -54,6 +55,7 @@ title: "Agent skills em produção"
 
 ---
 
+<!-- _class: cor-roxo -->
 ## A Cloudflare achou 7 de 10 bugs reais, sem saber onde estavam
 
 <figure><img src="img/01-agent-skills/cf-blind.png" alt="Trecho do post da Cloudflare sobre o teste cego"><figcaption>Cloudflare Blog [3]</figcaption></figure>
@@ -62,6 +64,7 @@ title: "Agent skills em produção"
 
 ---
 
+<!-- _class: cor-roxo -->
 ## A JetBrains usa a skill pra definir o que conta como prova
 
 <figure><img src="img/01-agent-skills/jb-bar.png" alt="Trecho do post da JetBrains sobre o debugger"><figcaption>JetBrains [5]</figcaption></figure>
@@ -70,6 +73,7 @@ title: "Agent skills em produção"
 
 ---
 
+<!-- _class: cor-roxo -->
 ## Com modelo forte, um pacote de skills piorou o resultado
 
 <figure><img src="img/01-agent-skills/ajay-benchmark.png" alt="Trecho do post do Ajay Chavda com o benchmark"><figcaption>Ajay Chavda [6], números do post, repositório não conferido</figcaption></figure>
@@ -77,16 +81,14 @@ title: "Agent skills em produção"
 <!-- FALA (40s): Agora o lado crítico. Um benchmark pequeno, de 42 issues, citado pelo Ajay Chavda: com um pacote de skills bem popular, o modelo mais forte resolveu menos, de 65,5 pra 54,8%, e o custo por issue quase triplicou. Só o modelo fraco melhorou. Eu não conferi o repositório desse teste, então trato como sinal. E os três casos que eu mostrei são de empresas medindo o próprio trabalho. Por último, segurança: skill de terceiro roda com as permissões do agente. Tem que ter versão, dono e revisão, igual dependência. A Cloudsmith já está vendendo registro de skills justamente por isso. -->
 
 ---
-
-<!-- _class: frase -->
+<!-- _class: frase cor-roxo -->
 
 ## Skill é código: mede com e sem antes de espalhar, e trata como dependência.
 
 <!-- FALA (40s): Como isso vira prática aqui, sem ferramenta nova. Escolhe uma skill que a gente já usa bastante, tipo a de abrir PR no nosso padrão. Separa uns 20 a 30 pedidos reais. Roda cada um com e sem a skill e põe alguém, ou outro modelo, pra escolher às cegas. Anota também custo e tempo, porque skill que ganha mas custa o dobro talvez não compense. E a skill fica no repo com dono e revisão. Se não ganhar com folga, a gente simplifica ou apaga. Resumindo numa frase: skill é código. Mede com e sem antes de espalhar, e trata como dependência, com dono e versão. -->
 
 ---
-
-<!-- _class: referencias -->
+<!-- _class: referencias cor-roxo -->
 
 ## Referências
 

@@ -21,6 +21,7 @@
   --terminal-texto: #f4f4f4;
   --terminal-apagado: #c6c6c6;
   --terminal-destaque: #78a9ff;
+  --link-linha: #a6c8ff;
 }
 
 section {
@@ -47,7 +48,7 @@ h1, h2 { font-weight: 600; letter-spacing: -0.01em; color: var(--tinta); margin:
 h1 { font-size: 60px; line-height: 1.08; }
 h2 { font-size: 40px; line-height: 1.15; margin-bottom: 24px; max-width: 1060px; }
 p { margin: 0 0 16px; }
-a { color: var(--link); text-decoration: underline; text-decoration-color: #a6c8ff; text-underline-offset: 3px; }
+a { color: var(--link); text-decoration: underline; text-decoration-color: var(--link-linha); text-underline-offset: 3px; }
 strong { font-weight: 600; color: var(--tinta); }
 em { font-style: italic; }
 code { font-family: 'IBM Plex Mono', Menlo, Consolas, monospace; font-size: 0.86em; background: var(--superficie); padding: 0 0.25em; border-radius: 3px; color: var(--tinta); }
@@ -146,3 +147,17 @@ section.capa { background: var(--tinta); color: var(--terminal-texto); }
 section.capa h1 { color: var(--terminal-texto); }
 section.capa p { color: var(--terminal-apagado); }
 section.capa p.autor { border-top-color: #393939; color: var(--terminal-apagado); }
+
+/* Cor de destaque por deck (um assunto por deck). Tons do Carbon, o sistema que o DESIGN.md da IBM descreve.
+   Destaque e link: tom 60/70, AA sobre branco. Terminal e capa escura: tom 40 do mesmo matiz, AA sobre #161616.
+   Classe no comentário <!-- _class: ... --> de cada slide do deck (cor-...). */
+section.cor-roxo    { --destaque: #8a3ffc; --link: #6929c4; --terminal-destaque: #be95ff; --link-linha: #d4bbff; }
+section.cor-azul    { --destaque: #0f62fe; --link: #0043ce; --terminal-destaque: #78a9ff; --link-linha: #a6c8ff; }
+section.cor-vermelho{ --destaque: #da1e28; --link: #a2191f; --terminal-destaque: #ff8389; --link-linha: #ffb3b8; }
+section.cor-verde-agua { --destaque: #007d79; --link: #005d5d; --terminal-destaque: #08bdba; --link-linha: #3ddbd9; }
+section.cor-verde   { --destaque: #198038; --link: #0e6027; --terminal-destaque: #42be65; --link-linha: #6fdc8c; }
+section.cor-magenta { --destaque: #d02670; --link: #9f1853; --terminal-destaque: #ff7eb6; --link-linha: #ffafd2; }
+section.cor-laranja { --destaque: #ba4e00; --link: #8a3800; --terminal-destaque: #ff832b; --link-linha: #ffb784; }
+
+/* Detalhe da capa escura: a linha acima do autor usa o tom claro do destaque do deck */
+section.capa[class*="cor-"] p.autor { border-top-color: var(--terminal-destaque); }

@@ -5,8 +5,7 @@ paginate: true
 lang: pt-BR
 title: "orjson: falha crítica sem correção do mantenedor"
 ---
-
-<!-- _class: capa -->
+<!-- _class: capa cor-magenta -->
 
 # orjson: falha crítica, sem correção do mantenedor
 
@@ -17,8 +16,7 @@ title: "orjson: falha crítica sem correção do mantenedor"
 <!-- FALA (20s): Essa é de segurança e é bem concreta. O orjson, uma biblioteca de JSON pra Python muito usada, tem falhas críticas e não tem versão corrigida, porque o mantenedor não respondeu. Quero mostrar o que foi achado, quem é afetado, como a gente checa em minutos e o que fazer. -->
 
 ---
-
-<!-- _class: numero -->
+<!-- _class: numero cor-magenta -->
 
 <div class="n">17 mil</div>
 
@@ -30,6 +28,7 @@ title: "orjson: falha crítica sem correção do mantenedor"
 
 ---
 
+<!-- _class: cor-magenta -->
 ## Não existe versão corrigida, e voltar de versão não resolve
 
 <figure><img src="img/09-orjson-vulnerabilidades/titulo.png" alt="Título e resumo do post da Trail of Bits"><figcaption>Trail of Bits [1]</figcaption></figure>
@@ -38,6 +37,7 @@ title: "orjson: falha crítica sem correção do mantenedor"
 
 ---
 
+<!-- _class: cor-magenta -->
 ## Uma chave sem relação vira admin: True no pedido de outra pessoa
 
 <figure class="borda-0 escuro"><img src="img/09-orjson-vulnerabilidades/jwt.png" alt="Exemplo de JWT do post da Trail of Bits"><figcaption>Trail of Bits [1]</figcaption></figure>
@@ -45,8 +45,7 @@ title: "orjson: falha crítica sem correção do mantenedor"
 <!-- FALA (40s): Esse é o exemplo que eu acho mais assustador, copiado do post. Uma requisição coloca a chave admin no cache do worker. Depois, uma requisição de outra pessoa manda uma chave que não tem nada a ver, e o orjson devolve admin igual a True. O cache persiste entre requisições, então um atacante consegue mexer no que é lido nas requisições de usuários inocentes. No post tem outro exemplo com JWT: o token é válido, assinado certinho, o json padrão lê admin false e o orjson lê admin true. Isso é escalada de privilégio numa API comum. -->
 
 ---
-
-<!-- _class: citacao -->
+<!-- _class: citacao cor-magenta -->
 
 <blockquote><p>“It’s tempting to think “it’s JSON, how bad could it be” [...] Do not make that mistake!”</p></blockquote>
 
@@ -57,8 +56,7 @@ title: "orjson: falha crítica sem correção do mantenedor"
 <!-- FALA (25s): A reação mais útil veio do William Woodruff, no fórum do Python. Ele diz: dá vontade de pensar "é JSON, quão ruim pode ser?", não caiam nessa. Sistema que aceita JSON arbitrário, tipo API REST, quase certamente tá vulnerável de alguma forma. E o Simon Willison listou dependentes conhecidos: vLLM, AutoGPT, Streamlit, DSPy. Ou seja, se a gente tem serviço de IA em Python, vale olhar. -->
 
 ---
-
-<!-- _class: demo -->
+<!-- _class: demo cor-magenta -->
 
 ## Rodei: nunca escrevi import orjson, e ele veio
 
@@ -90,8 +88,7 @@ streamlit 1.68.0   <span class="t-dim">orjson só nos extras</span>
 <!-- FALA (40s): Rodei isso de verdade. Criei um projeto vazio que só depende do langsmith, o cliente da LangChain, numa versão de antes da divulgação. Nunca escrevi import orjson. O uv tree invertido mostra: orjson 3.13 entra pelo langsmith. O pip show dá a mesma resposta no campo Required-by. Do lado direito, olhei os metadados no PyPI: o langsmith trocou orjson por meteorjson na 0.16.11, publicada no mesmo dia da divulgação. O dspy 3.5 ainda declara orjson. O streamlit só puxa nos extras. Então o primeiro passo muitas vezes é só atualizar a lib que puxa. -->
 
 ---
-
-<!-- _class: demo -->
+<!-- _class: demo cor-magenta -->
 
 ## Três saídas, nenhuma de graça
 
@@ -104,16 +101,14 @@ streamlit 1.68.0   <span class="t-dim">orjson só nos extras</span>
 <!-- FALA (35s): O post dá três saídas. O json da biblioteca padrão é maduro e não tem essas falhas, mas o orjson é umas 10 vezes mais rápido que ele. O jiter, do Pydantic, é rápido mas não tem o suporte a tipos do NumPy. E o meteorjson é um fork temporário da própria Trail of Bits, mesma API, com correção de segurança prometida até 31 de maio de 2027. Se a dependência é transitiva e o pacote pai não atualizou, tem um shim que redireciona o import e uma opção do uv pra excluir o orjson da resolução. -->
 
 ---
-
-<!-- _class: frase -->
+<!-- _class: frase cor-magenta -->
 
 ## JSON que vem de fora é entrada não confiável. Saiba quem lê ele por você.
 
 <!-- FALA (85s): O lado crítico. Primeiro: quem recomenda migrar pro meteorjson é a empresa que criou o meteorjson. Isso não invalida nada, porque a OpenAI achou de forma independente e o CERT atribuiu CVEs, mas vale ter em mente. Segundo: trocar pro fork é adicionar outra dependência, com data pra acabar. Eles mesmos dizem pra planejar sair antes de maio de 2027. Terceiro: no fórum teve um mantenedor voluntário lembrando que, se você expõe uma interface pra entrada maliciosa, a responsabilidade é sua também. Eu concordo em parte: o README do orjson fala em proteções de entrada, então muita gente assumiu que era seguro. O que dá pra fazer já. Um: rodar o uv tree ou o pip show em todo repositório Python nosso, dá até pra virar um passo no CI. Dois: priorizar o que recebe JSON de fora, API, webhook, fila. Três: onde a gente usa direto, trocar por json ou jiter; onde é transitivo, atualizar o pacote pai, e se não tiver versão nova, usar o shim. Quatro: se escolher o meteorjson, fixar a versão e já criar o lembrete pra sair antes de maio de 2027. Resumindo: JSON que vem de fora é entrada não confiável, e a gente precisa saber qual biblioteca tá lendo ele, inclusive as que vieram de carona. -->
 
 ---
-
-<!-- _class: referencias -->
+<!-- _class: referencias cor-magenta -->
 
 ## Referências
 

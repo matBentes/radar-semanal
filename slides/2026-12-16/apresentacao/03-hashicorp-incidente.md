@@ -5,8 +5,7 @@ paginate: true
 lang: pt-BR
 title: "Incidente na HashiCorp"
 ---
-
-<!-- _class: capa -->
+<!-- _class: capa cor-vermelho -->
 
 # Incidente na HashiCorp: da CI ao Terraform fora do ar
 
@@ -17,8 +16,7 @@ title: "Incidente na HashiCorp"
 <!-- FALA (20s): Essa é a pauta de segurança da semana. A HashiCorp, dona do Terraform e do Vault, teve a CI invadida e depois tirou o HCP Terraform do ar. Vou mostrar a linha do tempo com o boletim deles, o que isso significou pra quem usa e um checklist curto pra nossa infra. -->
 
 ---
-
-<!-- _class: numero -->
+<!-- _class: numero cor-vermelho -->
 
 <div class="n">~133 h</div>
 
@@ -30,6 +28,7 @@ title: "Incidente na HashiCorp"
 
 ---
 
+<!-- _class: cor-vermelho -->
 ## A porta de entrada foram duas contas-bot do GitHub
 
 <figure><img src="img/03-hashicorp-incidente/bleep-contas-bot.png" alt="Trecho da BleepingComputer sobre as contas-bot"><figcaption>BleepingComputer [3]</figcaption></figure>
@@ -38,6 +37,7 @@ title: "Incidente na HashiCorp"
 
 ---
 
+<!-- _class: cor-vermelho -->
 ## Lock file, canal oficial e nada de upgrade automático
 
 <figure><img src="img/03-hashicorp-incidente/hcsec-recomendacoes.png" alt="Recomendações do boletim HCSEC-2026-64"><figcaption>Boletim HCSEC-2026-64 [1]</figcaption></figure>
@@ -46,6 +46,7 @@ title: "Incidente na HashiCorp"
 
 ---
 
+<!-- _class: cor-vermelho -->
 ## O site do cliente ficou no ar. A infra ficou congelada
 
 <figure><img src="img/03-hashicorp-incidente/cybr-statefiles.png" alt="Trecho da cybrsecmedia sobre state files"><figcaption>cybrsecmedia [6]</figcaption></figure>
@@ -54,6 +55,7 @@ title: "Incidente na HashiCorp"
 
 ---
 
+<!-- _class: cor-vermelho -->
 ## O silêncio pesou tanto quanto a invasão
 
 <figure class="escuro"><img src="img/03-hashicorp-incidente/thestack-linthicum.png" alt="Trecho do The Stack com a fala de David Linthicum"><figcaption>The Stack [5]</figcaption></figure>
@@ -62,6 +64,7 @@ title: "Incidente na HashiCorp"
 
 ---
 
+<!-- _class: cor-vermelho -->
 ## Voltou em 15/12, com auto-apply desligado em tudo
 
 <figure><img src="img/03-hashicorp-incidente/status-restaurado.png" alt="Status page da HashiCorp: serviço restaurado"><figcaption>HashiCorp Status [2]</figcaption></figure>
@@ -69,8 +72,7 @@ title: "Incidente na HashiCorp"
 <!-- FALA (35s): Esse é o print da status page da HashiCorp, que hoje mostra Resolved. O serviço voltou no dia 15, de madrugada no nosso horário, e repara nas ações que eles pedem pro cliente: o auto-apply foi desligado em todos os workspaces e cada um tem que religar. Eles também estenderam o audit log até 28 de dezembro pra quem é Standard e Premium, e tiraram todos os bots da organização deles no GitHub. O boletim completo, com tudo que eu cito, é o HCSEC-2026-64 no fórum deles. -->
 
 ---
-
-<!-- _class: demo -->
+<!-- _class: demo cor-vermelho -->
 
 ## Três comandos pra depender menos do fornecedor
 
@@ -91,16 +93,14 @@ terraform state pull > backup-$(date +%F).tfstate
 <!-- FALA (35s): E como isso fica no repo. Três comandos do próprio Terraform: providers lock gera o lock file com os hashes das plataformas que a gente usa; init com lockfile readonly faz a CI falhar se alguém tentar trocar versão por fora; e state pull guarda uma cópia do state remoto. Não rodei isso aqui, é exemplo com comandos da documentação. E pra quem usa o HCP Terraform: o auto-apply voltou desligado, então vale religar workspace por workspace, sabendo o que vai aplicar. -->
 
 ---
-
-<!-- _class: frase -->
+<!-- _class: frase cor-vermelho -->
 
 ## Fornecedor de infra é dependência crítica: trava versão, tem plano de saída e cobra comunicação.
 
 <!-- FALA (85s): Sendo crítico: tem coisa que não dá pra afirmar. A HashiCorp nunca disse se os dois incidentes estão ligados. Ela verificou as releases e as chaves, então não tem evidência de binário adulterado. Quem roda Terraform ou Vault self-hosted não foi afetado pela invasão do SaaS. E circulou no X que a IBM teria segurado a comunicação, mas isso é relato, não tem confirmação. Então a mensagem não é "Terraform é inseguro", é "fornecedor de infra é dependência crítica". O que dá pra fazer segunda-feira, sem depender de nada. Um: lock file do Terraform commitado e a CI rodando init em modo readonly, então mudança de provider só entra por PR. Dois: upgrade de dependência com uma janela de espera, que é o "evite upgrade automático" deles virando regra. Três: actions de terceiros por SHA e bot com o mínimo de permissão, porque foi bot que abriu a porta. Quatro: segredo fora do state, que a Aikido lista como prioridade, e um backup do state que a gente já testou restaurar. Se eu tivesse que resumir numa frase: trata o fornecedor de infra como dependência crítica. Versão travada, saída planejada e, na hora do contrato, cobrar como eles comunicam incidente. -->
 
 ---
-
-<!-- _class: referencias -->
+<!-- _class: referencias cor-vermelho -->
 
 ## Referências
 

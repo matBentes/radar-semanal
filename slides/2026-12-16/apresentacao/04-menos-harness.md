@@ -5,8 +5,7 @@ paginate: true
 lang: pt-BR
 title: "Menos harness, mais modelo"
 ---
-
-<!-- _class: capa -->
+<!-- _class: capa cor-verde-agua -->
 
 # Menos harness, mais modelo
 
@@ -18,6 +17,7 @@ title: "Menos harness, mais modelo"
 
 ---
 
+<!-- _class: cor-verde-agua -->
 ## Toda regra em volta do modelo tem um ponto certo, e ele muda a cada modelo
 
 <figure><img src="img/04-menos-harness/anth-goldilocks.png" alt="Figura 1 do artigo da Anthropic"><figcaption>Anthropic [1]</figcaption></figure>
@@ -25,8 +25,7 @@ title: "Menos harness, mais modelo"
 <!-- FALA (25s): Só pra alinhar o termo. Harness é tudo que a gente coloca em volta do modelo pra ele virar agente: o prompt com regras, as tools, a orquestração, tipo subagente e revisor, e os limites de token e tempo. A frase do paper da Microsoft resume a tese: pra modelo fraco isso é muleta, pra modelo de ponta vira jaula. Cada regra é uma decisão tomada antes do modelo ver a tarefa. -->
 
 ---
-
-<!-- _class: numero -->
+<!-- _class: numero cor-verde-agua -->
 
 <div class="n">80%+</div>
 
@@ -38,6 +37,7 @@ title: "Menos harness, mais modelo"
 
 ---
 
+<!-- _class: cor-verde-agua -->
 ## Um revisor em cada chamada de tool: 89% mais caro, sem acerto a mais
 
 <figure><img src="img/04-menos-harness/anth-revisor.png" alt="Figura 3 do artigo da Anthropic"><figcaption>Anthropic [1]</figcaption></figure>
@@ -46,6 +46,7 @@ title: "Menos harness, mais modelo"
 
 ---
 
+<!-- _class: cor-verde-agua -->
 ## Freehand: um shell, memória própria e um medidor de custo
 
 <figure><img src="img/04-menos-harness/freehand-diagrama.png" alt="Diagrama do harness Freehand"><figcaption>Microsoft Research, Freehand [2]</figcaption></figure>
@@ -54,6 +55,7 @@ title: "Menos harness, mais modelo"
 
 ---
 
+<!-- _class: cor-verde-agua -->
 ## Com modelo fraco o harness ajuda. Com o de ponta, atrapalha
 
 <figure><img src="img/04-menos-harness/freehand-muleta-jaula.png" alt="Gráficos do Freehand por nível de modelo"><figcaption>Freehand [2]</figcaption></figure>
@@ -62,6 +64,7 @@ title: "Menos harness, mais modelo"
 
 ---
 
+<!-- _class: cor-verde-agua -->
 ## No Google DeepMind: de 12,4 mil tokens de instrução para 574
 
 <figure class="escuro"><img src="img/04-menos-harness/schmid-tokens.jpg" alt="Frame da palestra de Philipp Schmid"><figcaption>Philipp Schmid, AI Engineer, 6:10 [7]</figcaption></figure>
@@ -70,6 +73,7 @@ title: "Menos harness, mais modelo"
 
 ---
 
+<!-- _class: cor-verde-agua -->
 ## O baseline do paper está 9,3 pontos abaixo do número público
 
 <figure><img src="img/04-menos-harness/issue-203.png" alt="Issue 203 do repositório do Freehand"><figcaption>GitHub, issue #203 [5]</figcaption></figure>
@@ -77,8 +81,7 @@ title: "Menos harness, mais modelo"
 <!-- FALA (50s): Agora o lado crítico, e ele pesa. A própria Anthropic diz que os números de auditoria são ilustrativos, porque eles plantaram os anti-padrões no benchmark. O Freehand foi avaliado pelos próprios autores, e essa issue aberta no repo compara os baselines do paper com resultados públicos: no Claude Code com Opus 5.5, o paper dá 54,9%, e a referência pública da Anthropic dá 64,2%. Se o baseline estiver baixo, a vantagem do Freehand encolhe. O Schmid rodou cada tarefa uma vez só e só com Gemini, ele mesmo avisa que pode ser ruído. E os três vendem modelo e token, então "confie mais no modelo" é conveniente pra eles. A tese é plausível e bate com o que outros relatam, mas não está provada de forma independente. -->
 
 ---
-
-<!-- _class: citacao -->
+<!-- _class: citacao cor-verde-agua -->
 
 <blockquote><p>“We planted these patterns ourselves, so treat this as illustrative.”</p></blockquote>
 
@@ -89,8 +92,7 @@ title: "Menos harness, mais modelo"
 <!-- FALA (20s): E vale ler essa frase do próprio artigo da Anthropic. Os números de auditoria vêm de padrões que eles mesmos plantaram num benchmark de brinquedo. Não é prova, é ilustração. A tese pode estar certa e mesmo assim cada time precisa medir no próprio caso. -->
 
 ---
-
-<!-- _class: demo -->
+<!-- _class: demo cor-verde-agua -->
 
 ## Dá pra auditar o nosso harness hoje
 
@@ -109,16 +111,14 @@ claude update && claude
 <!-- FALA (35s): Como testar isso amanhã. Primeiro, um grep simples pra ver quanto IMPORTANT, MUST e NEVER a gente acumulou nas instruções. Segundo, a Anthropic publicou dois comandos de auditoria: o prompt-audit, que olha CLAUDE.md e skills, e o harness-audit, pra harness próprio. Eu não rodei aqui, estão descritos no artigo. E o terceiro passo é o que eles mesmos recomendam e é o mais importante: rodar o mesmo eval antes e depois e comparar acerto e custo. Sem eval, tirar regra é chute, igual colocar regra. -->
 
 ---
-
-<!-- _class: frase -->
+<!-- _class: frase cor-verde-agua -->
 
 ## A cada modelo novo, tenta tirar harness antes de colocar mais. E mede.
 
 <!-- FALA (70s): Trazendo pra cá. A gente tem CLAUDE.md, AGENTS.md, regras do Cursor, que foram crescendo a cada vez que o agente errou. Muita regra ali foi escrita pra modelo de um ano atrás. Também tem tool repetida e subagente com papel fixo, que a Anthropic diz pra evitar. Mas tem um cuidado: o que não pode falhar não deve depender do texto. O Ajay Chavda registrou milhares de vezes em que modelos de ponta quebraram regra escrita em skill; o que segurou foi checagem por script. A própria Anthropic diz pra manter tool restrita quando ela impõe um limite. Três perguntas pra gente discutir. Quais regras das nossas instruções de agente ainda fazem sentido, e quem escreveu cada uma? A gente tem algum eval pra provar que tirar uma regra não piorou nada? E qual regra é tão importante que devia virar check na CI em vez de ficar no texto? Vale sair daqui com um dono pra essa auditoria. A frase pra levar: a cada modelo novo, a primeira tentativa é tirar harness, não colocar. E sempre com um eval pra provar. -->
 
 ---
-
-<!-- _class: referencias -->
+<!-- _class: referencias cor-verde-agua -->
 
 ## Referências
 
