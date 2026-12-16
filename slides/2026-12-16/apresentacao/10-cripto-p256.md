@@ -12,7 +12,7 @@ title: "P-256 perde a confiança"
 
 <p>Navegadores e Windows vão rejeitar cadeias com CA P-256. Dá pra checar os nossos certificados em 5 minutos.</p>
 
-<p class="autor">Mateus Bentes · Radar Tech · 16/12/2026 · ~6 min</p>
+<p class="autor">Mateus Bentes, Radar Tech, 16/12/2026, ~6 min</p>
 
 <!-- FALA (20s): Essa pauta parece notícia de criptógrafo, mas no fim é uma tarefa bem prática com prazo. Em fevereiro e março os navegadores e o Windows deixam de confiar em certificados cuja cadeia tenha uma autoridade com chave P-256. Quero mostrar de onde veio isso, as datas, como checar um site em um comando e o que fazer. -->
 

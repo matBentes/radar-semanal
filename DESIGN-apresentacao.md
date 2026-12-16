@@ -9,8 +9,16 @@ Vale para `slides/AAAA-MM-DD/apresentacao/*.md` e o tema `slides/tema-apresentac
 - [IBM Plex](https://www.ibm.com/plex/): família com sans e mono desenhadas juntas, aberta e servida pelo Google Fonts (funciona no PDF da CI).
 
 ## Regras
-- **Paleta:** papel `#f7f6f2`, tinta `#1a1a18`, cinza `#6e6d66`, linha `#d9d7cf` e uma só cor de destaque `#b23a14` (números grandes e alertas). Sem gradiente.
-- **Fontes:** IBM Plex Sans (texto) e IBM Plex Mono (código, legendas, referências). Máximo 2.
+- **Paleta (refeita em 16/12 depois do feedback "as cores ainda não estão boas"):** a anterior (fundo creme `#f7f6f2` com destaque terracota `#b23a14`) é justamente a "paleta padrão de IA" descrita nas skills de [ui-e-design](https://github.com/matBentes/company-knowledge/tree/main/skills/ui-e-design). A nova sai da seção de cores do [DESIGN.md da IBM em VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/ibm/DESIGN.md) (Carbon), a mesma família da fonte IBM Plex:
+  - fundo branco `#ffffff`, superfície `#f4f4f4` (fundo de código inline)
+  - tinta `#161616` (18,1:1 sobre o fundo), texto secundário `#525252` (7,8:1), linha e moldura de print claro `#e0e0e0`
+  - destaque azul `#0f62fe` só nos números grandes (5,0:1); links `#0043ce` (7,8:1)
+  - alerta `#da1e28` só na célula de tabela que marca risco (5,0:1), como cor de estado
+  - terminal e capa: fundo `#161616`, texto `#f4f4f4` (16,5:1), texto apagado `#c6c6c6` (10,6:1), destaque no terminal `#78a9ff` (7,7:1)
+  - capa escura (superfície inversa da mesma paleta), pra abrir cada deck com contraste
+  - print de fundo escuro leva moldura `#161616` (classe `escuro`); print claro leva moldura `#e0e0e0`
+  - modo: só claro, com a capa escura. Sem gradiente.
+- **Fontes:** IBM Plex Sans (texto, legendas, legendas de print, referências) e IBM Plex Mono só em código e terminal. Máximo 2.
 - **Escala:** 18 / 26 / 40 / 60 / 128 px. Espaçamento 8 / 16 / 24 / 40 / 64 px. Alinhamento à esquerda, margem de 80 px.
 - **Slide padrão:** título que afirma algo (não rótulo) + uma imagem grande real (print do artigo, gráfico, frame de palestra, saída de terminal). No máximo uma frase de apoio.
 - **Tipos de slide:** `capa`, imagem (padrão), `numero`, `citacao`, código/terminal, `frase`, `referencias`.
@@ -18,4 +26,4 @@ Vale para `slides/AAAA-MM-DD/apresentacao/*.md` e o tema `slides/tema-apresentac
 - **O texto explicativo** (contexto, ressalvas, checklist) vai nas notas `<!-- FALA (Ns): ... -->`.
 
 ## O que NÃO deve parecer
-Template de IA: texto pequeno em caixa alta acima do título ("O GANCHO"), fileira de 3 ou 4 cards com número, listas de 3 bullets em todo slide, barra colorida lateral, moldura de navegador falsa, emojis, gradiente, rodapé de fonte em todo slide, títulos-rótulo ("Contexto", "Conclusão", "Checklist de segunda-feira").
+Template de IA: texto pequeno em caixa alta acima do título ("O GANCHO"), fileira de 3 ou 4 cards com número, listas de 3 bullets em todo slide, barra colorida lateral, moldura de navegador falsa, emojis, gradiente, fundo creme com destaque terracota ou tomate, mono em legenda pequena, metadados separados por ponto médio, rodapé de fonte em todo slide, títulos-rótulo ("Contexto", "Conclusão", "Checklist de segunda-feira").

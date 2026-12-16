@@ -4,19 +4,30 @@
 @import 'default';
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
-/* Escala: 18 / 26 / 40 / 60 / 128 px. Espaço: 8 / 16 / 24 / 40 / 64 px. Uma cor de destaque. */
+/* Escala: 18 / 26 / 40 / 60 / 128 px. Espaço: 8 / 16 / 24 / 40 / 64 px. Uma cor de destaque.
+   Paleta: seção de cores do DESIGN.md da IBM em VoltAgent/awesome-design-md (Carbon):
+   https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/ibm/DESIGN.md
+   Fundo branco (não creme), tinta e cinzas neutros, um azul como destaque. */
 :root {
-  --papel: #f7f6f2;
-  --tinta: #1a1a18;
-  --cinza: #6e6d66;
-  --linha: #d9d7cf;
-  --destaque: #b23a14;
+  --fundo: #ffffff;
+  --superficie: #f4f4f4;
+  --tinta: #161616;
+  --cinza: #525252;
+  --linha: #e0e0e0;
+  --destaque: #0f62fe;
+  --link: #0043ce;
+  --alerta: #da1e28;
+  --terminal-fundo: #161616;
+  --terminal-texto: #f4f4f4;
+  --terminal-apagado: #c6c6c6;
+  --terminal-destaque: #78a9ff;
 }
 
 section {
   width: 1280px;
   height: 720px;
-  background: var(--papel);
+  background: var(--fundo);
+  color-scheme: light;
   color: var(--tinta);
   font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
   font-size: 26px;
@@ -29,18 +40,18 @@ section {
 }
 
 /* Número da página, discreto */
-section::after { font-size: 16px; color: var(--cinza); right: 40px; bottom: 28px; font-family: 'IBM Plex Mono', monospace; }
+section::after { font-size: 16px; color: var(--cinza); right: 40px; bottom: 28px; }
 footer { display: none; }
 
 h1, h2 { font-weight: 600; letter-spacing: -0.01em; color: var(--tinta); margin: 0; }
 h1 { font-size: 60px; line-height: 1.08; }
 h2 { font-size: 40px; line-height: 1.15; margin-bottom: 24px; max-width: 1060px; }
 p { margin: 0 0 16px; }
-a { color: inherit; text-decoration: underline; text-decoration-color: var(--linha); text-underline-offset: 3px; }
+a { color: var(--link); text-decoration: underline; text-decoration-color: #a6c8ff; text-underline-offset: 3px; }
 strong { font-weight: 600; color: var(--tinta); }
 em { font-style: italic; }
-code { font-family: 'IBM Plex Mono', Menlo, Consolas, monospace; font-size: 0.86em; background: #ebe9e2; padding: 0 0.25em; border-radius: 3px; color: var(--tinta); }
-sup.ref { font-size: 0.6em; color: var(--cinza); font-family: 'IBM Plex Mono', monospace; }
+code { font-family: 'IBM Plex Mono', Menlo, Consolas, monospace; font-size: 0.86em; background: var(--superficie); padding: 0 0.25em; border-radius: 3px; color: var(--tinta); }
+sup.ref { font-size: 0.6em; color: var(--cinza); }
 
 /* Apoio: no máximo uma frase */
 p.apoio { font-size: 26px; color: var(--cinza); max-width: 980px; margin-top: 8px; }
@@ -48,16 +59,17 @@ p.apoio { font-size: 26px; color: var(--cinza); max-width: 980px; margin-top: 8p
 /* Imagem principal do slide */
 figure { margin: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-bottom: 24px; }
 figure img { display: block; max-width: 100%; max-height: 500px; width: auto; height: auto; border: 1px solid var(--linha); background: #fff; }
+figure.escuro img { border-color: var(--terminal-fundo); }
 figure.borda-0 img { border: 0; }
 figure.centro { align-items: center; }
-figcaption { font-size: 16px; color: var(--cinza); margin-top: 10px; font-family: 'IBM Plex Mono', monospace; }
+figcaption { font-size: 16px; color: var(--cinza); margin-top: 10px; }
 .lado { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; flex: 1; min-height: 0; }
 
 /* Capa */
 section.capa { justify-content: flex-end; padding-bottom: 72px; }
 section.capa h1 { font-size: 64px; max-width: 1040px; }
 section.capa p { font-size: 26px; color: var(--cinza); max-width: 900px; margin-top: 24px; }
-section.capa p.autor { font-size: 18px; font-family: 'IBM Plex Mono', monospace; color: var(--cinza); margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--linha); max-width: none; }
+section.capa p.autor { font-size: 18px; color: var(--cinza); margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--linha); max-width: none; }
 section.capa::after { content: none; }
 
 /* Número grande */
@@ -70,7 +82,7 @@ section.numero p.apoio { font-size: 22px; margin-top: 8px; }
 section.citacao { justify-content: center; }
 section.citacao blockquote { margin: 0; padding: 0; font-size: 40px; line-height: 1.3; font-weight: 400; max-width: 1060px; }
 section.citacao blockquote p { margin: 0; }
-section.citacao p.quem { font-size: 18px; font-family: 'IBM Plex Mono', monospace; color: var(--cinza); margin-top: 32px; }
+section.citacao p.quem { font-size: 18px; color: var(--cinza); margin-top: 32px; }
 section.citacao p.trad { font-size: 24px; color: var(--cinza); margin-top: 16px; max-width: 1000px; }
 
 /* Frase de fecho */
@@ -78,31 +90,31 @@ section.frase { justify-content: center; }
 section.frase h2 { font-size: 52px; line-height: 1.2; max-width: 1040px; margin: 0; }
 
 /* Código e terminal reais */
-pre { margin: 0; background: #1c1c1a; color: #ecebe5; border-radius: 4px; padding: 24px 28px; font-family: 'IBM Plex Mono', Menlo, Consolas, monospace; font-size: 20px; line-height: 1.45; overflow: hidden; }
+pre { margin: 0; background: var(--terminal-fundo); color: var(--terminal-texto); border-radius: 4px; padding: 24px 28px; font-family: 'IBM Plex Mono', Menlo, Consolas, monospace; font-size: 20px; line-height: 1.45; overflow: hidden; }
 pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
-pre .hljs-comment, pre .hljs-meta { color: #9a998f; }
+pre .hljs-comment, pre .hljs-meta { color: var(--terminal-apagado); }
 pre [class^="hljs-"]:not(.hljs-comment):not(.hljs-meta) { color: inherit; }
 pre.pequeno { font-size: 17px; padding: 18px 22px; }
 
 /* Tabela simples */
 table { border-collapse: collapse; font-size: 26px; margin-top: 8px; }
-th { text-align: left; font-weight: 500; color: var(--cinza); font-size: 18px; font-family: 'IBM Plex Mono', monospace; text-transform: none; padding: 0 32px 10px 0; border-bottom: 1px solid var(--tinta); background: none; }
+th { text-align: left; font-weight: 500; color: var(--cinza); font-size: 18px; text-transform: none; padding: 0 32px 10px 0; border-bottom: 1px solid var(--tinta); background: none; }
 td { padding: 12px 32px 12px 0; border-bottom: 1px solid var(--linha); background: none; vertical-align: top; }
 table tr { background: none !important; }
-td.alerta { color: var(--destaque); font-weight: 600; }
+td.alerta { color: var(--alerta); font-weight: 600; }
 
 /* Referências */
 section.referencias h2 { font-size: 32px; }
 section.referencias ol { margin: 0; padding-left: 36px; font-size: 18px; line-height: 1.45; columns: 1; }
 section.referencias ol li { margin: 0 0 6px; padding-left: 6px; }
-section.referencias ol li::marker { font-family: 'IBM Plex Mono', monospace; color: var(--cinza); }
+section.referencias ol li::marker { color: var(--cinza); }
 section.referencias p.nota { font-size: 16px; color: var(--cinza); margin-top: 16px; }
 
-pre .t-dim { color: #9a998f; }
-pre .t-hl, pre .t-bad { color: #f2a27a; }
-pre .t-ok { color: #b8d4a3; }
+pre .t-dim { color: var(--terminal-apagado); }
+pre .t-hl, pre .t-bad, pre .t-ok { color: var(--terminal-destaque); }
+pre .t-bad, pre .t-ok { font-weight: 500; }
 .lado pre { font-size: 17px; padding: 18px 22px; }
-p.legenda { font-size: 16px; color: var(--cinza); margin-top: 12px; font-family: 'IBM Plex Mono', monospace; }
+p.legenda { font-size: 16px; color: var(--cinza); margin-top: 12px; }
 
 /* Imagem alta: título à esquerda, imagem ocupando a altura */
 section.vert { display: grid; grid-template-columns: 380px 1fr; column-gap: 56px; align-items: center; }
@@ -128,3 +140,9 @@ section.demo pre.pequeno { font-size: 17px; }
 section table th, section table td { border-width: 0 0 1px 0; border-style: solid; border-color: var(--linha); }
 section table th { border-color: var(--tinta); }
 section table { margin-top: 16px; }
+
+/* Capa escura: superfície inversa da mesma paleta (inverse-canvas #161616, inverse-ink-muted #c6c6c6) */
+section.capa { background: var(--tinta); color: var(--terminal-texto); }
+section.capa h1 { color: var(--terminal-texto); }
+section.capa p { color: var(--terminal-apagado); }
+section.capa p.autor { border-top-color: #393939; color: var(--terminal-apagado); }

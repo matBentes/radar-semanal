@@ -12,7 +12,7 @@ title: "orjson: falha crítica sem correção do mantenedor"
 
 <p>Trail of Bits e OpenAI acharam cada uma por conta. O que muda pra quem tem Python em produção.</p>
 
-<p class="autor">Mateus Bentes · Radar Tech · 16/12/2026 · ~6 min</p>
+<p class="autor">Mateus Bentes, Radar Tech, 16/12/2026, ~6 min</p>
 
 <!-- FALA (20s): Essa é de segurança e é bem concreta. O orjson, uma biblioteca de JSON pra Python muito usada, tem falhas críticas e não tem versão corrigida, porque o mantenedor não respondeu. Quero mostrar o que foi achado, quem é afetado, como a gente checa em minutos e o que fazer. -->
 
@@ -40,7 +40,7 @@ title: "orjson: falha crítica sem correção do mantenedor"
 
 ## Uma chave sem relação vira admin: True no pedido de outra pessoa
 
-<figure class="borda-0"><img src="img/09-orjson-vulnerabilidades/jwt.png" alt="Exemplo de JWT do post da Trail of Bits"><figcaption>Trail of Bits [1]</figcaption></figure>
+<figure class="borda-0 escuro"><img src="img/09-orjson-vulnerabilidades/jwt.png" alt="Exemplo de JWT do post da Trail of Bits"><figcaption>Trail of Bits [1]</figcaption></figure>
 
 <!-- FALA (40s): Esse é o exemplo que eu acho mais assustador, copiado do post. Uma requisição coloca a chave admin no cache do worker. Depois, uma requisição de outra pessoa manda uma chave que não tem nada a ver, e o orjson devolve admin igual a True. O cache persiste entre requisições, então um atacante consegue mexer no que é lido nas requisições de usuários inocentes. No post tem outro exemplo com JWT: o token é válido, assinado certinho, o json padrão lê admin false e o orjson lê admin true. Isso é escalada de privilégio numa API comum. -->
 

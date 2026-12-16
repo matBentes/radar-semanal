@@ -12,7 +12,7 @@ title: "O estado da IA em produção em 2026"
 
 <p>Um ano de tráfego pago no AI Gateway da Vercel: quais modelos, quanto custa e quanto é agente</p>
 
-<p class="autor">Mateus Bentes · Radar Tech · 16/12/2026 · ~9 min</p>
+<p class="autor">Mateus Bentes, Radar Tech, 16/12/2026, ~9 min</p>
 
 <!-- FALA (30s): Essa pauta é sobre dinheiro e escolha de modelo. A Vercel publicou um relatório com um ano de tráfego pago do AI Gateway dela, que é um proxy por onde muita empresa chama LLM. Dá pra ver quem está gastando onde, quanto dos tokens já vai pra modelo aberto e o peso dos agentes. Vou mostrar os números com o print do relatório e no fim o que eu acho que muda pra gente, com as ressalvas. -->
 
@@ -44,7 +44,7 @@ title: "O estado da IA em produção em 2026"
 
 ## No dinheiro, a fatia da Anthropic caiu de 69% para 40%
 
-<figure><img src="img/02-vercel-estado-ia/ano-em-modelos.png" alt="Gráfico da fatia de gasto por modelo ao longo do ano"><figcaption>Vercel [1]</figcaption></figure>
+<figure class="escuro"><img src="img/02-vercel-estado-ia/ano-em-modelos.png" alt="Gráfico da fatia de gasto por modelo ao longo do ano"><figcaption>Vercel [1]</figcaption></figure>
 
 <!-- FALA (45s): Agora o dinheiro. A Anthropic liderou o gasto em todos os meses, e o gasto nela cresceu oito vezes, mas a fatia caiu de 69 pra 40%, e a vantagem sobre o segundo caiu de 55 pra 27 pontos. Quem cresceu foram dois laboratórios chineses de modelo aberto, Z.ai e Moonshot, que juntos saíram de menos de 2% pra 25% do gasto. As três grandes americanas juntas caíram de nove em cada dez dólares pra três em cada cinco. Importante: essa queda vem muito dos times gigantes, acima de 10 bilhões de tokens por mês. A leitura deles é que viraram dois mercados: modelo de ponta pra planejar e pras tarefas críticas, e modelo barato pro volume. -->
 

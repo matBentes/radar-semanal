@@ -12,7 +12,7 @@ title: "Menos harness, mais modelo"
 
 <p>Anthropic, Microsoft e Google DeepMind chegaram na mesma conclusão sobre agentes. Com ressalvas.</p>
 
-<p class="autor">Mateus Bentes · Radar Tech · 16/12/2026 · ~9 min</p>
+<p class="autor">Mateus Bentes, Radar Tech, 16/12/2026, ~9 min</p>
 
 <!-- FALA (25s): Essa pauta é sobre como a gente monta agente. Três times grandes publicaram quase juntos a mesma ideia: com modelo de ponta, boa parte do que a gente coloca em volta dele, regra, prompt gigante, tool específica, subagente obrigatório, atrapalha mais do que ajuda. Vou mostrar a evidência de cada um e depois ser bem crítico, porque todo mundo aqui vende modelo. -->
 
@@ -64,7 +64,7 @@ title: "Menos harness, mais modelo"
 
 ## No Google DeepMind: de 12,4 mil tokens de instrução para 574
 
-<figure><img src="img/04-menos-harness/schmid-tokens.jpg" alt="Frame da palestra de Philipp Schmid"><figcaption>Philipp Schmid, AI Engineer, 6:10 [7]</figcaption></figure>
+<figure class="escuro"><img src="img/04-menos-harness/schmid-tokens.jpg" alt="Frame da palestra de Philipp Schmid"><figcaption>Philipp Schmid, AI Engineer, 6:10 [7]</figcaption></figure>
 
 <!-- FALA (35s): A terceira voz é uma palestra do Philipp Schmid, do Google DeepMind, no AI Engineer. A cada seis meses ele refaz o agente de código do zero pra ver o que dá pra tirar. O agente de 16 tools de 2025 mandava 12 mil e 400 tokens de instrução e definição de tool em cada request; o de 2026, com uma tool só, manda 574. Numa tarefa real, com o Gemini 4 Carbon, as tools estruturadas fizeram 47 chamadas e só Bash fez 18, e as duas passaram. Os números estão nos capítulos da palestra, nos minutos 6:10 e 7:05. -->
 

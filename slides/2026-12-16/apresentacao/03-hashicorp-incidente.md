@@ -12,7 +12,7 @@ title: "Incidente na HashiCorp"
 
 <p>O que aconteceu entre 5 e 15/12, e o que muda na nossa infra</p>
 
-<p class="autor">Mateus Bentes · Radar Tech · 16/12/2026 · ~6 min</p>
+<p class="autor">Mateus Bentes, Radar Tech, 16/12/2026, ~6 min</p>
 
 <!-- FALA (20s): Essa é a pauta de segurança da semana. A HashiCorp, dona do Terraform e do Vault, teve a CI invadida e depois tirou o HCP Terraform do ar. Vou mostrar a linha do tempo com o boletim deles, o que isso significou pra quem usa e um checklist curto pra nossa infra. -->
 
@@ -56,7 +56,7 @@ title: "Incidente na HashiCorp"
 
 ## O silêncio pesou tanto quanto a invasão
 
-<figure><img src="img/03-hashicorp-incidente/thestack-linthicum.png" alt="Trecho do The Stack com a fala de David Linthicum"><figcaption>The Stack [5]</figcaption></figure>
+<figure class="escuro"><img src="img/03-hashicorp-incidente/thestack-linthicum.png" alt="Trecho do The Stack com a fala de David Linthicum"><figcaption>The Stack [5]</figcaption></figure>
 
 <!-- FALA (35s): O outro lado da história foi a comunicação. A HashiCorp prometeu atualizações regulares e, pela conta da cybrsecmedia com os horários deles, levou 50 horas pra atualizar o boletim depois de suspender o serviço. O Linthicum resumiu bem no The Stack: silêncio é a contenção jurídica padrão, mas é desastroso pra quem opera. Do lado bom, no retorno eles estenderam o audit log até 28/12 pra quem é Standard ou Premium investigar. Isso é uma janela com data pra quem usa. -->
 

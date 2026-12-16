@@ -12,7 +12,7 @@ title: "Uma regra no CI e uma skill descartável"
 
 <p>Como terminar uma migração com agentes sem deixar o código pela metade</p>
 
-<p class="autor">Mateus Bentes · Radar Tech · 16/12/2026 · ~6 min</p>
+<p class="autor">Mateus Bentes, Radar Tech, 16/12/2026, ~6 min</p>
 
 <!-- FALA (25s): Essa pauta é sobre um problema que todo mundo aqui já viu: migração que começa e nunca termina. O Justin Poehnelt, que já fez a migração de callbacks pra Promises no Google Maps, mostrou no AI Engineer Code Summit como terminou uma migração grande usando agentes. A receita é simples: uma regra de análise estática no CI e uma skill que você joga fora no final. -->
 
@@ -100,7 +100,7 @@ ignores:
 
 ## Regra mais skill: 8 de 8 terminadas, atalhos de 16,4 para 2,0
 
-<figure><img src="img/08-migracao-ast-grep/tabela.png" alt="Tabela do benchmark da palestra"><figcaption>ai.engineer [1]</figcaption></figure>
+<figure class="escuro"><img src="img/08-migracao-ast-grep/tabela.png" alt="Tabela do benchmark da palestra"><figcaption>ai.engineer [1]</figcaption></figure>
 
 <!-- FALA (30s): A leitura é essa. Só com regras, o agente termina, mas trapaceia: 16 atalhos por execução, coisa tipo orDie, ou um catch que transforma erro em lista vazia. Com regras mais a skill, continua terminando 8 de 8 e os atalhos caem pra 2. Só a skill, sem regra, terminou 5 de 8. E tem custo: o custo por execução terminada sobe de uns 10 pra uns 14 dólares. Então não é de graça, mas é mais barato que um mês de migração pela metade. -->
 

@@ -12,7 +12,7 @@ title: "Agent skills em produção"
 
 <p>Como Uber, Cloudflare e JetBrains testam uma skill antes de espalhar pro time</p>
 
-<p class="autor">Mateus Bentes · Radar Tech · 16/12/2026 · ~5 min</p>
+<p class="autor">Mateus Bentes, Radar Tech, 16/12/2026, ~5 min</p>
 
 <!-- FALA (20s): Essa pauta é sobre agent skills, aqueles pacotes de instrução que a gente dá pro agente fazer uma tarefa bem feita. Três empresas publicaram quase na mesma semana como usam isso de verdade. O recado principal: skill é código, então tem que ser testada antes de ir pro time todo. -->
 
@@ -72,7 +72,7 @@ title: "Agent skills em produção"
 
 ## Com modelo forte, um pacote de skills piorou o resultado
 
-<figure><img src="img/01-agent-skills/ajay-benchmark.png" alt="Trecho do post do Ajay Chavda com o benchmark"><figcaption>Ajay Chavda [6] · números do post, repositório não conferido</figcaption></figure>
+<figure><img src="img/01-agent-skills/ajay-benchmark.png" alt="Trecho do post do Ajay Chavda com o benchmark"><figcaption>Ajay Chavda [6], números do post, repositório não conferido</figcaption></figure>
 
 <!-- FALA (40s): Agora o lado crítico. Um benchmark pequeno, de 42 issues, citado pelo Ajay Chavda: com um pacote de skills bem popular, o modelo mais forte resolveu menos, de 65,5 pra 54,8%, e o custo por issue quase triplicou. Só o modelo fraco melhorou. Eu não conferi o repositório desse teste, então trato como sinal. E os três casos que eu mostrei são de empresas medindo o próprio trabalho. Por último, segurança: skill de terceiro roda com as permissões do agente. Tem que ter versão, dono e revisão, igual dependência. A Cloudsmith já está vendendo registro de skills justamente por isso. -->
 
