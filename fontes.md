@@ -72,3 +72,4 @@ Avaliado e **não sugerido por ora**: Matt Pocock (https://www.youtube.com/@matt
 
 - **Quer seguir o blog da Trail of Bits?** https://blog.trailofbits.com/ (RSS `https://blog.trailofbits.com/feed/`, testado, 200). Por quê: trouxe o achado do orjson (pauta 9, nota 9,0) e é fonte primária de segurança de software, com viés conhecido (vende serviços e agora mantém o fork). Frequência: não medi. Risco: parte dos posts é de nicho (auditoria, cripto); precisa de filtro.
 - **Quer seguir o blog da Aikido Security?** https://www.aikido.dev/blog (RSS `https://www.aikido.dev/blog/rss.xml`, testado, 200). Por quê: descobriu o ataque à CI da HashiCorp (pauta 3), citada por BleepingComputer e TechTarget. Frequência: não medi. Risco: vendor de segurança, com conteúdo promocional.
+| Uber Engineering | x | @UberEng | engenharia / IA | 5 | ativa | Entrou em 16/12 por link do Mateus. |
