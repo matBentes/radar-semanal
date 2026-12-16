@@ -29,6 +29,11 @@ jobs:
           mkdir -p _site
           npx -y @marp-team/marp-cli@4 --input-dir slides --theme-set slides/tema.css slides/tema-apresentacao.css --html -o _site
 
+      - name: Copiar imagens dos decks (slides/**/img)
+        run: |
+          cd slides
+          find . -path '*/img/*' -type f -exec cp --parents {} ../_site/ \;
+
       - name: Gerar decks (PDF)
         run: |
           npx -y @marp-team/marp-cli@4 --input-dir slides --theme-set slides/tema.css slides/tema-apresentacao.css --pdf --allow-local-files -o _site
