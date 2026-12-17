@@ -2,7 +2,7 @@ Oi! Seguem as pautas do Radar Tech para a apresentação de quarta (23/12). Me d
 
 **Pautas principais (nota acima de 8)**
 
-_Nenhuma pauta acima de 8 ainda nesta semana._
+- **Dirty Wrap: qualquer usuário local vira root no Linux** (nota 8,5, ~5 min): falha no kernel com exploit público, que também escapa de container em alguns hosts; dá pra checar e atualizar os nossos servidores esta semana. É escalada local, não remota. [Deck da pauta](https://matbentes.github.io/radar-semanal/2026-12-23/01-dirty-wrap.html)
 
 **Extras (Reserva, nota 8 ou menos, sem deck próprio)**
 
@@ -17,20 +17,12 @@ Detalhes de todas as pautas: https://github.com/matBentes/radar-semanal/blob/mai
 
 ## Versão enxuta (pra copiar)
 
-```
-Oi! As pautas do Radar Tech para a apresentação de quarta (23/12) ainda estão sendo montadas. Por enquanto, três candidatas da Reserva:
+`§`
+Oi! Seguem as pautas do Radar Tech para a apresentação de quarta (23/12):
 
-1. Uber SWE Benchmark (UberBench), ~5 min
-Escolher modelo de agente de código com as nossas próprias PRs, medindo nota e custo por tarefa juntos.
-https://www.uber.com/us/en/blog/uber-swe-benchmark/
+1. Dirty Wrap: qualquer usuário local vira root no Linux, ~5 min
+Falha no kernel com exploit público, que também escapa de container em alguns hosts; dá pra checar e atualizar os nossos servidores esta semana.
+https://matbentes.github.io/radar-semanal/2026-12-23/01-dirty-wrap.html
 
-2. Incidente na Redis, ~5 min
-Ataque à CI via tokens do GitHub; quem instala Redis de packages.redis.io precisa trocar a chave de assinatura.
-https://redis.io/blog/security-incident-redis-development-systems-122026/
-
-3. Cloudflare: bindings OIDC para Workers, ~5 min
-O código nunca vê o token nem a credencial, boa prática de segredos inclusive para agentes.
-https://blog.cloudflare.com/oidc-workers-bindings/
-
-Detalhes: https://github.com/matBentes/radar-semanal/blob/main/semanas/2026-12-23.md
-```
+Deck completo: https://matbentes.github.io/radar-semanal/2026-12-23.html
+`§`
