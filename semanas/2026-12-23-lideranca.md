@@ -1,6 +1,6 @@
 # Pautas para a liderança, semana de 23/12
 
-Apresentação na quarta 23/12 à tarde. Ranking atualizado em 18/12 (18h Manaus).
+Apresentação na quarta 23/12 à tarde. Ranking atualizado em 19/12 (9h Manaus).
 
 ## Pautas principais (nota acima de 8)
 
