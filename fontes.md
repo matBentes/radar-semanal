@@ -37,7 +37,7 @@ Fontes monitoradas pelo radar: perfis do X, blogs e newsletters (RSS quando houv
 | @swyx | x | @swyx | IA / dev | 5 | ativa | Latent Space e AI Engineer. Opinião sobre mercado de IA. |
 | @GergelyOrosz | x | @GergelyOrosz | dev / carreira | 6 | ativa | Pragmatic Engineer. Bastidores de big techs e startups. Subiu em 11/12: acompanhou o incidente da HashiCorp (pauta 3) e comentou o Linear. |
 | @addyosmani | x | @addyosmani | dev / IA | 6 | ativa | Addy Osmani, hoje no Claude Code. Dicas de agentes e front-end. Seguido pelo Mateus. |
-| @rauchg | x | @rauchg | dev / IA | 5 | ativa | CEO da Vercel. Anúncios de produto e tendências de web. |
+| @rauchg | x | @rauchg | dev / IA | 6 | ativa | CEO da Vercel. Anúncios de produto e tendências de web.  Subiu de 5 para 6 em 20/12 (9h): trouxe o alerta da Vercel sobre a CVE-2026-143945 no Node.js 26 (pauta 1, nota 9,0). |
 | @AnthropicAI | x | @AnthropicAI | IA | 5 | ativa | Conta oficial. Lançamentos e pesquisa. |
 | @GoogleDeepMind | x | @GoogleDeepMind | IA | 6 | ativa | Conta oficial. Lançamentos de modelos. Subiu de 5 para 6 em 18/12 (18h): anúncio do Gemini Helium (8,5). |
 | @ClaudeDevs | x | @ClaudeDevs | dev / IA | 6 | ativa | Conta oficial de devs do Claude (~888 mil seguidores). Seguido pelo Mateus. Fonte primária de posts de boas práticas, mas é vendor: cruzar. |
