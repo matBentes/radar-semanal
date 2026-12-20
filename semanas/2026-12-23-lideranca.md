@@ -1,7 +1,7 @@
 # Pautas para a liderança, semana de 23/12
 
 Apresentação: **quarta 23/12, à tarde**
-Total das pautas principais: **7 pautas (~35 min)**
+Total das pautas principais: **8 pautas (~40 min)**
 
 ## Pautas principais (nota > 8)
 
@@ -12,6 +12,7 @@ Total das pautas principais: **7 pautas (~35 min)**
 5. **Muse Glimmer 1.5: modelo aberto de 30B da Meta para agentes e código local com 1M de contexto** (~5 min, nota 8,5) · Modelo multimodal aberto que roda offline em 32 GB de RAM via llama.cpp e vLLM; abre caminho prático para agentes em código sensível sem mandar dados para API externa. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/05-muse-glimmer-1-5.html)
 6. **Postmortem da 1Password: entrevista falsa, pivô via SSH e deploy sem revisão no CI/CD** (~5 min, nota 8,5) · Análise oficial mostra como um teste técnico falso virou deploy em produção por 24 minutos; checklist direto de proteção de tags, segredos de CI e acesso remoto para auditar nossos repositórios. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/06-1password-postmortem-cicd.html)
 7. **TypeScript 7.1 lança Content Mapper API: plugins oficiais no `tsc`** (~5 min, nota 8,5) · Compilador nativo passa a importar `.sql`, `.vue`, `.svelte` e `.toml` com tipos e erros direto no `tsc` e no editor, aposentando watchers de codegen e wrappers paralelos. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/07-typescript-7-1-content-mappers.html)
+8. **Vazamento de títulos de chats do Gemini via Punctual: filtro no cliente não é controle de acesso** (~5 min, nota 8,5) · Bug premiado com US$ 31.337 no Google VRP expôs títulos de conversas em tempo real sem login por falta de autorização no pub/sub; lição prática com simulador interativo de como testar canais realtime (WebSocket/SSE) com 3 clientes. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/08-gemini-chat-titles-leak.html)
 
 ## Extras da Reserva (se sobrar tempo ou quiserem trocar alguma)
 
@@ -56,6 +57,10 @@ https://matbentes.github.io/radar-semanal/2026-12-23/06-1password-postmortem-cic
 7. TypeScript 7.1 lança Content Mapper API: plugins oficiais no tsc, ~5 min
 Compilador nativo passa a importar .sql, .vue, .svelte e .toml com tipos e erros direto no tsc e no editor, aposentando watchers de codegen e wrappers paralelos.
 https://matbentes.github.io/radar-semanal/2026-12-23/07-typescript-7-1-content-mappers.html
+
+8. Vazamento de títulos de chats do Gemini via Punctual: filtro no cliente não é controle de acesso, ~5 min
+Bug premiado com US$ 31.337 no Google VRP expôs títulos de conversas em tempo real sem login por falta de autorização no pub/sub; lição prática com simulador de como testar canais realtime (WebSocket/SSE) com 3 clientes.
+https://matbentes.github.io/radar-semanal/2026-12-23/08-gemini-chat-titles-leak.html
 
 Deck completo: https://matbentes.github.io/radar-semanal/2026-12-23.html
 ```
