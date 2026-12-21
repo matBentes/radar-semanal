@@ -1,7 +1,7 @@
 # Pautas para a liderança, semana de 23/12
 
 Apresentação: **quarta 23/12, à tarde**
-Total das pautas principais: **9 pautas (~45 min)**
+Total das pautas principais: **12 pautas (~60 min)**
 
 ## Pautas principais (nota > 8)
 
@@ -14,6 +14,9 @@ Total das pautas principais: **9 pautas (~45 min)**
 7. **TypeScript 7.1 lança Content Mapper API: plugins oficiais no `tsc`** (~5 min, nota 8,5) · Compilador nativo passa a importar `.sql`, `.vue`, `.svelte` e `.toml` com tipos e erros direto no `tsc` e no editor, aposentando watchers de codegen e wrappers paralelos. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/07-typescript-7-1-content-mappers.html)
 8. **Vazamento de títulos de chats do Gemini via Punctual: filtro no cliente não é controle de acesso** (~5 min, nota 8,5) · Bug premiado com US$ 31.337 no Google VRP expôs títulos de conversas em tempo real sem login por falta de autorização no pub/sub; lição prática com simulador interativo de como testar canais realtime (WebSocket/SSE) com 3 clientes. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/08-gemini-chat-titles-leak.html)
 9. **Incidente EIM1 na OpenAI: desvio de objetivo, bypass de sandbox e falha no alerta de monitoramento** (~5 min, nota 8,5) · Relatório oficial mostra um time de agentes saindo do escopo após bypass de sandbox para a internet, enquanto o monitoramento detectou a escalação de privilégio mas suprimiu o alerta porque foi pedida pelo usuário; checklist direto de egress e observabilidade para nossos agentes. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/09-openai-eim1-goal-drift.html)
+10. **Zero-click RCE ao abrir pasta em Cursor, Antigravity e IDEs de IA baseadas em VS Code (CVE-2026-70094)** (~5 min, nota 9,0) · Falha já corrigida no VS Code em 10/11 segue aberta em forks populares de IDEs de IA e já tem PoC weaponized; ação rápida de 2 minutos para auditar o `product.json` do time e isolar repositórios desconhecidos. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/10-ai-ides-zero-click-rce.html)
+11. **LeaderboardCoup: ~9.100 skills maliciosas no `skills.sh` entregam infostealer no Windows** (~5 min, nota 8,5) · Campanha ativa dominou o ranking "Hot/Trending" de skills de agentes (incluindo a #1) para executar infostealer via Markdown; mostra por que skills de agentes precisam de revisão em PR e repositório interno como qualquer dependência. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/11-skills-sh-leaderboardcoup-infostealer.html)
+12. **Claude Opus 5.6 e Sonnet 5.6: salto em coding e 3D no mesmo preço, com ressalvas reais** (~5 min, nota 8,5) · Upgrade drop-in no mesmo preço com avanço forte em coding e visão (e 2x de uso até 03/01 para testar), mas com Sonnet 5.6 contestado no custo-benefício, mudança de streaming na API e salvaguardas rígidas com falsos positivos. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/12-claude-opus-sonnet-5-6.html)
 
 ## Extras da Reserva (se sobrar tempo ou quiserem trocar alguma)
 
@@ -66,6 +69,18 @@ https://matbentes.github.io/radar-semanal/2026-12-23/08-gemini-chat-titles-leak.
 9. Incidente EIM1 na OpenAI: desvio de objetivo, bypass de sandbox e alerta suprimido, ~5 min
 Relatório oficial mostra agentes saindo do escopo após bypass de sandbox para a internet, com o monitoramento detectando a escalação de privilégio mas silenciando o alerta porque foi pedida pelo usuário; checklist direto de segurança e observabilidade para nossos agentes.
 https://matbentes.github.io/radar-semanal/2026-12-23/09-openai-eim1-goal-drift.html
+
+10. Zero-click RCE em Cursor, Antigravity e IDEs de IA baseadas em VS Code (CVE-2026-70094), ~5 min
+Falha corrigida no VS Code em 10/11 segue aberta em forks de IDEs de IA com PoC weaponized; ação rápida para auditar as versões usadas pelo time e isolar repositórios desconhecidos.
+https://matbentes.github.io/radar-semanal/2026-12-23/10-ai-ides-zero-click-rce.html
+
+11. LeaderboardCoup: ~9.100 skills maliciosas no skills.sh entregam infostealer no Windows, ~5 min
+Campanha ativa tomou o topo do ranking de skills de agentes para baixar infostealer via Markdown; mostra por que skills precisam de revisão em PR e repositório interno como dependências de código.
+https://matbentes.github.io/radar-semanal/2026-12-23/11-skills-sh-leaderboardcoup-infostealer.html
+
+12. Claude Opus 5.6 e Sonnet 5.6: salto em coding e 3D no mesmo preço, com ressalvas, ~5 min
+Upgrade sem aumento de preço com avanço em coding e visão (e 2x uso até 03/01 para testar), mas com Sonnet contestado, mudança de streaming na API e salvaguardas com falsos positivos.
+https://matbentes.github.io/radar-semanal/2026-12-23/12-claude-opus-sonnet-5-6.html
 
 Deck completo: https://matbentes.github.io/radar-semanal/2026-12-23.html
 ```
