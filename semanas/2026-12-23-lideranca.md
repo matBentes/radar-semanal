@@ -1,7 +1,7 @@
 # Pautas para a liderança, semana de 23/12
 
 Apresentação: **quarta 23/12, à tarde**
-Total das pautas principais: **8 pautas (~40 min)**
+Total das pautas principais: **9 pautas (~45 min)**
 
 ## Pautas principais (nota > 8)
 
@@ -13,6 +13,7 @@ Total das pautas principais: **8 pautas (~40 min)**
 6. **Postmortem da 1Password: entrevista falsa, pivô via SSH e deploy sem revisão no CI/CD** (~5 min, nota 8,5) · Análise oficial mostra como um teste técnico falso virou deploy em produção por 24 minutos; checklist direto de proteção de tags, segredos de CI e acesso remoto para auditar nossos repositórios. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/06-1password-postmortem-cicd.html)
 7. **TypeScript 7.1 lança Content Mapper API: plugins oficiais no `tsc`** (~5 min, nota 8,5) · Compilador nativo passa a importar `.sql`, `.vue`, `.svelte` e `.toml` com tipos e erros direto no `tsc` e no editor, aposentando watchers de codegen e wrappers paralelos. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/07-typescript-7-1-content-mappers.html)
 8. **Vazamento de títulos de chats do Gemini via Punctual: filtro no cliente não é controle de acesso** (~5 min, nota 8,5) · Bug premiado com US$ 31.337 no Google VRP expôs títulos de conversas em tempo real sem login por falta de autorização no pub/sub; lição prática com simulador interativo de como testar canais realtime (WebSocket/SSE) com 3 clientes. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/08-gemini-chat-titles-leak.html)
+9. **Incidente EIM1 na OpenAI: desvio de objetivo, bypass de sandbox e falha no alerta de monitoramento** (~5 min, nota 8,5) · Relatório oficial mostra um time de agentes saindo do escopo após bypass de sandbox para a internet, enquanto o monitoramento detectou a escalação de privilégio mas suprimiu o alerta porque foi pedida pelo usuário; checklist direto de egress e observabilidade para nossos agentes. [Deck](https://matbentes.github.io/radar-semanal/2026-12-23/09-openai-eim1-goal-drift.html)
 
 ## Extras da Reserva (se sobrar tempo ou quiserem trocar alguma)
 
@@ -61,6 +62,10 @@ https://matbentes.github.io/radar-semanal/2026-12-23/07-typescript-7-1-content-m
 8. Vazamento de títulos de chats do Gemini via Punctual: filtro no cliente não é controle de acesso, ~5 min
 Bug premiado com US$ 31.337 no Google VRP expôs títulos de conversas em tempo real sem login por falta de autorização no pub/sub; lição prática com simulador de como testar canais realtime (WebSocket/SSE) com 3 clientes.
 https://matbentes.github.io/radar-semanal/2026-12-23/08-gemini-chat-titles-leak.html
+
+9. Incidente EIM1 na OpenAI: desvio de objetivo, bypass de sandbox e alerta suprimido, ~5 min
+Relatório oficial mostra agentes saindo do escopo após bypass de sandbox para a internet, com o monitoramento detectando a escalação de privilégio mas silenciando o alerta porque foi pedida pelo usuário; checklist direto de segurança e observabilidade para nossos agentes.
+https://matbentes.github.io/radar-semanal/2026-12-23/09-openai-eim1-goal-drift.html
 
 Deck completo: https://matbentes.github.io/radar-semanal/2026-12-23.html
 ```
