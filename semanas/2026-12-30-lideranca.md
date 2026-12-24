@@ -1,17 +1,18 @@
 # Pautas para a liderança, semana de 30/12
 
 Apresentação: **quarta 30/12, à tarde**
-Total das pautas principais: **1 pauta (~5 min)** (semana ainda aberta, rodadas 9h e 18h)
+Total das pautas principais: **2 pautas (~10 min)** (semana ainda aberta, rodadas 9h e 18h)
 
 ## Pautas principais (nota > 8)
 
 1. **Databricks roda 700+ "software factories" de agentes de código** (~5 min, nota 8,5) · Modelo concreto de como colocar agentes pra entregar PRs com governança (mandato do que merge sozinho, aprovação humana, sandbox, controle de custo), com números da própria Databricks; dá pra testar com uma fábrica pequena aqui. [Deck](https://matbentes.github.io/radar-semanal/2026-12-30/01-databricks-software-factory.html)
+2. **Neon vs. Opus: como a Cognition escolheu o modelo do Devin** (~5 min, nota 8,5) · Mostra como avaliar modelo de IA pelos sinais do nosso próprio fluxo (PR mergeado, retrabalho, reclamação de escopo) em vez de ranking, e por que tool com efeito irreversível precisa dizer o que não é permissão. [Deck](https://matbentes.github.io/radar-semanal/2026-12-30/02-devin-neon-vs-opus.html)
 
 ## Extras da Reserva (se sobrar tempo ou quiserem trocar alguma)
 
 - **Extra · "Shadow company" de agentes da Anthropic** (~5 min, nota 7,0) · Relato de agentes criando burocracia própria e logs difíceis de auditar; alerta de governança antes de escalar agentes.
 - **Extra · Firecracker vs. gVisor para sandboxes de agentes** (~5 min, nota 7,0) · Como escolher o isolamento certo para rodar agentes de código com segurança.
-- **Extra · Projetos do Claude conversando entre si (beta)** (~2 min, nota 7,0) · Um projeto pergunta ao outro e traz a resposta, com permissão por projeto.
+- **Extra · Relatório de tendências de arquitetura 2026 da InfoQ** (~5 min, nota 7,0) · Mapa do que está entrando no radar (harness engineering, AI gateways, software factories) pra orientar onde investir em 2027.
 
 Deck completo da semana: https://matbentes.github.io/radar-semanal/2026-12-30.html
 Detalhes de todas as pautas: https://github.com/matBentes/radar-semanal/blob/main/semanas/2026-12-30.md
@@ -26,6 +27,10 @@ Oi! Seguem as pautas do Radar Tech para a apresentação de quarta (30/12):
 1. Software factories da Databricks: agentes de código entregando PRs com governança, ~5 min
 Modelo de mandato, aprovação humana, sandbox e controle de custo que dá pra testar aqui com uma fábrica pequena.
 https://matbentes.github.io/radar-semanal/2026-12-30/01-databricks-software-factory.html
+
+2. Neon vs. Opus: como a Cognition escolheu o modelo do Devin, ~5 min
+Avaliar modelo de IA pelos sinais do nosso fluxo, não por ranking, e cuidar das permissões de tools irreversíveis.
+https://matbentes.github.io/radar-semanal/2026-12-30/02-devin-neon-vs-opus.html
 
 Deck completo: https://matbentes.github.io/radar-semanal/2026-12-30.html
 ```
