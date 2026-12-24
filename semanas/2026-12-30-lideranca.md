@@ -1,12 +1,13 @@
 # Pautas para a liderança, semana de 30/12
 
 Apresentação: **quarta 30/12, à tarde**
-Total das pautas principais: **2 pautas (~10 min)** (semana ainda aberta, rodadas 9h e 18h)
+Total das pautas principais: **3 pautas (~15 min)** (semana ainda aberta, rodadas 9h e 18h)
 
 ## Pautas principais (nota > 8)
 
 1. **Databricks roda 700+ "software factories" de agentes de código** (~5 min, nota 8,5) · Modelo concreto de como colocar agentes pra entregar PRs com governança (mandato do que merge sozinho, aprovação humana, sandbox, controle de custo), com números da própria Databricks; dá pra testar com uma fábrica pequena aqui. [Deck](https://matbentes.github.io/radar-semanal/2026-12-30/01-databricks-software-factory.html)
 2. **Neon vs. Opus: como a Cognition escolheu o modelo do Devin** (~5 min, nota 8,5) · Mostra como avaliar modelo de IA pelos sinais do nosso próprio fluxo (PR mergeado, retrabalho, reclamação de escopo) em vez de ranking, e por que tool com efeito irreversível precisa dizer o que não é permissão. [Deck](https://matbentes.github.io/radar-semanal/2026-12-30/02-devin-neon-vs-opus.html)
+3. **Backdoor escondido no anacron do Debian** (~5 min, nota 8,5) · Ataque de supply chain no estilo xz que rodava código como root; vale checar servidores e imagens de CI e revisar como escolhemos imagem base e dependências. [Deck](https://matbentes.github.io/radar-semanal/2026-12-30/03-backdoor-anacron.html)
 
 ## Extras da Reserva (se sobrar tempo ou quiserem trocar alguma)
 
@@ -31,6 +32,10 @@ https://matbentes.github.io/radar-semanal/2026-12-30/01-databricks-software-fact
 2. Neon vs. Opus: como a Cognition escolheu o modelo do Devin, ~5 min
 Avaliar modelo de IA pelos sinais do nosso fluxo, não por ranking, e cuidar das permissões de tools irreversíveis.
 https://matbentes.github.io/radar-semanal/2026-12-30/02-devin-neon-vs-opus.html
+
+3. Backdoor escondido no anacron do Debian, ~5 min
+Ataque de supply chain no estilo xz rodando como root: checar servidores e imagens de CI e revisar como escolhemos dependências.
+https://matbentes.github.io/radar-semanal/2026-12-30/03-backdoor-anacron.html
 
 Deck completo: https://matbentes.github.io/radar-semanal/2026-12-30.html
 ```
