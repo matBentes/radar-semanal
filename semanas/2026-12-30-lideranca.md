@@ -12,8 +12,8 @@ Total das pautas principais: **3 pautas (~15 min)** (semana ainda aberta, rodada
 ## Extras da Reserva (se sobrar tempo ou quiserem trocar alguma)
 
 - **Extra · Invasão na ZeroTier e chaves de controller expostas** (~5 min, nota 8,0) · Quem usa ZeroTier pra VPN ou acesso a servidores deve recriar as redes e resetar o MFA; bom gancho pra revisar dependência de VPN gerenciada.
-- **Extra · "Shadow company" de agentes da Anthropic** (~5 min, nota 7,0) · Relato de agentes criando burocracia própria e logs difíceis de auditar; alerta de governança antes de escalar agentes.
-- **Extra · Firecracker vs. gVisor para sandboxes de agentes** (~5 min, nota 7,0) · Como escolher o isolamento certo para rodar agentes de código com segurança.
+- **Extra · Como dar tarefas maiores ao Claude Code sem perder o controle** (~5 min, nota 7,5) · Dicas práticas pra o agente verificar o próprio trabalho (subir a app, rodar testes num hook, regras do que ele pode fazer sozinho); dá pra testar num repo nosso.
+- **Extra · "Shadow company" de agentes da Anthropic** (~5 min, nota 7,0) · Relato de agentes criando burocracia própria e logs difíceis de auditar, agora confirmado por um pesquisador da Anthropic; alerta de governança antes de escalar agentes.
 
 Deck completo da semana: https://matbentes.github.io/radar-semanal/2026-12-30.html
 Detalhes de todas as pautas: https://github.com/matBentes/radar-semanal/blob/main/semanas/2026-12-30.md
