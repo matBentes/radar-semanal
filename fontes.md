@@ -18,7 +18,7 @@ Fontes monitoradas pelo radar: perfis do X, blogs e newsletters (RSS quando houv
 | OpenAI News | rss | https://openai.com/news/rss.xml | IA | 6 | ativa | Anúncios de produto, pesquisa e Codex. Feed grande, filtrar por data. Subiu em 11/12 (18h): GPT-6.3 Astra (8,0, Reserva). |
 | Anthropic News | blog | https://www.anthropic.com/news | IA | 6 | ativa | Sem RSS (404 em /news/rss.xml e /rss.xml). Checar a página direto. Subiu de 5 para 6 em 21/12 (18h): lançamento do Claude Opus 5.6 e Sonnet 5.6 (8,5). |
 | Claude Developers Blog | rss | https://claude.dev/rss.xml | IA / dev | 6 | ativa | Boas práticas de agentes e harness, com números. Subiu de 5 para 6 em 21/12 (18h): guia prático do Opus 5.6 por Addy Osmani (8,5). |
-| Google DeepMind Blog | rss | https://deepmind.google/blog/rss.xml | IA | 6 | ativa | Modelos e pesquisa do Google. Subiu de 5 para 6 em 18/12 (18h): lançamento do Gemini Helium (8,5). Em 22/12 (18h) trouxe a supervisão de segurança para agentes (7,5, Reserva). |
+| Google DeepMind Blog | rss | https://deepmind.google/blog/rss.xml | IA | 6 | ativa | Modelos e pesquisa do Google. Subiu de 5 para 6 em 18/12 (18h): lançamento do Gemini Helium (8,5). Em 22/12 (18h) trouxe a supervisão de segurança para agentes (7,5, Reserva). Em 27/12 (18h) trouxe as salvaguardas de criptoanálise do Gemini (7,0, Reserva). |
 | GitHub Blog | rss | https://github.blog/feed/ | dev | 6 | ativa | Copilot, segurança, plataforma. Links saem em blog.github.com. Subiu de 5 para 6 em 21/12 (18h): Highlights from Git 2.98 preparando o Git 3.0 (8,0, Reserva). |
 | Vercel Blog e Changelog | rss | https://vercel.com/atom | dev / IA | 5 | ativa | Atom com blog e changelog. Relatórios de uso de IA em produção. |
 | Simon Willison | rss | https://simonwillison.net/atom/everything/ | IA / dev | 5 | ativa | Notas rápidas e práticas sobre LLMs e ferramentas. |
@@ -35,7 +35,7 @@ Fontes monitoradas pelo radar: perfis do X, blogs e newsletters (RSS quando houv
 | @simonw | x | @simonw | IA / dev | 6 | ativa | Simon Willison, ~268 mil seguidores. Handle conferido via API de leitura. Subiu em 11/12: o link post dele levou à pauta 9 (orjson, nota 9,0). |
 | @karpathy | x | @karpathy | IA | 5 | ativa | Andrej Karpathy, ~4,5 mi de seguidores. Posta pouco, mas pesa quando posta. |
 | @swyx | x | @swyx | IA / dev | 6 | ativa | Latent Space e AI Engineer. Opinião sobre mercado de IA.  Subiu de 5 para 6 em 21/12 (18h): contraponto técnico sobre o Sonnet 5.6 dominado no Pareto pelo Opus.|
-| @GergelyOrosz | x | @GergelyOrosz | dev / carreira | 6 | ativa | Pragmatic Engineer. Bastidores de big techs e startups. Subiu em 11/12: acompanhou o incidente da HashiCorp (pauta 3) e comentou o Linear. |
+| @GergelyOrosz | x | @GergelyOrosz | dev / carreira | 6 | ativa | Pragmatic Engineer. Bastidores de big techs e startups. Subiu em 11/12: acompanhou o incidente da HashiCorp (pauta 3) e comentou o Linear. Em 27/12 (18h) trouxe o Blood da Anomaly (7,0, Reserva). |
 | @addyosmani | x | @addyosmani | dev / IA | 6 | ativa | Addy Osmani, hoje no Claude Code. Dicas de agentes e front-end. Seguido pelo Mateus. |
 | @rauchg | x | @rauchg | dev / IA | 6 | ativa | CEO da Vercel. Anúncios de produto e tendências de web.  Subiu de 5 para 6 em 20/12 (9h): trouxe o alerta da Vercel sobre a CVE-2026-143945 no Node.js 26 (pauta 1, nota 9,0). |
 | @AnthropicAI | x | @AnthropicAI | IA | 6 | ativa | Conta oficial. Lançamentos e pesquisa.  Subiu de 5 para 6 em 21/12 (18h): anúncio oficial do Claude Opus 5.6 e Sonnet 5.6 (8,5).|
